@@ -1,0 +1,25 @@
+Opportunity pool browser performance audit
+
+split f952939d915ba61b542eaee63bc43a646db36dbff0aca2bb712dc89facbeca9b
+PASS
+  PASS initialGzipBytes 4367.00 / 16000 bytes
+  PASS totalScriptBytes 20297.00 / 60000 bytes
+  Chunk plan (derived from emitted artifacts)
+    initial: assets/page-d5b51e88.js
+    shared across sectors: assets/detail-48ab7c15.js
+    culture only: assets/culture-6b689b3a.js
+    industry only: assets/industry-f550f566.js
+    shared gzip 1511 B · culture gzip 683 B · industry gzip 708 B
+Scenario mobile-cross-sector (Chromium 141.0.7390.37)
+  PASS startupMs 324.70 / 5500 ms
+  PASS filterMs 2.20 / 700 ms
+  PASS detailMs 212.90 / 3000 ms
+  PASS compareMs 15.80 / 1200 ms
+  PASS startupTransferBytes 90922.00 / 700000 bytes
+  PASS firstDetailTransferBytes 2794.00 / 60000 bytes
+  PASS crossIndustryIncrementBytes 1008.00 / 40000 bytes
+  PASS blockingMs 0.00 / 700 ms
+  Transfer attribution per sample (network bytes from actual artifacts)
+    sample 1 [culture+industry] startup 4667 B, first industry detail 2794 B, cross-industry increment 1008 B, shared 1811 B, culture 983 B, industry 1008 B
+    sample 2 [culture+industry] startup 4667 B, first industry detail 2794 B, cross-industry increment 1008 B, shared 1811 B, culture 983 B, industry 1008 B
+

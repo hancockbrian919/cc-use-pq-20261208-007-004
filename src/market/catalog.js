@@ -38,8 +38,70 @@ export function generateOrders(count) {
   });
 }
 
+function boundedWindow(rows, duration) {
+  let cursor = 1;
+  for (const row of rows) {
+    if (cursor > duration) {
+      row.startDay = duration;
+      row.endDay = duration;
+      continue;
+    }
+    const span = Math.max(1, row.endDay - row.startDay + 1);
+    row.startDay = cursor;
+    row.endDay = Math.min(duration, cursor + span - 1);
+    cursor = row.endDay + 1;
+  }
+  // 工期不足以容纳全部窗口时，把被压缩到同一天的窗口并入前一窗口，保留全部交付项名称。
+  for (let index = rows.length - 1; index > 0; index--) {
+    if (rows[index].startDay <= rows[index - 1].startDay) {
+      rows[index - 1].endDay = rows[index].endDay;
+      rows[index - 1].name += '、' + rows[index].name;
+      if (rows[index].deliverable === 'review') rows[index - 1].deliverable = 'review';
+      rows.splice(index, 1);
+    }
+  }
+  return rows;
+}
+
+// 文旅订单：视频/动画交付时间安排，按工期确定性切分制作窗口。
+export function mediaSchedule(order) {
+  const media = order.skills.filter(skill => skill === 'video' || skill === 'animation');
+  const picked = media.length ? [...new Set(media)] : ['video'];
+  const span = Math.max(2, Math.round(order.duration / (picked.length + 1)));
+  const rows = picked.map(skill => ({
+    name: skillLabels[skill] + '制作',
+    deliverable: skill,
+    startDay: 1,
+    endDay: span,
+  }));
+  rows.push({name: '成片验收', deliverable: 'review', startDay: 1, endDay: Math.max(1, span)});
+  return boundedWindow(rows, order.duration);
+}
+
+// 企业数字化订单：网页/数据交付的验收计划，每个交付物带独立审阅窗口。
+export function acceptancePlan(order) {
+  const digital = order.skills.filter(skill => skill === 'web' || skill === 'data');
+  const picked = digital.length ? [...new Set(digital)] : ['web'];
+  const span = Math.max(2, Math.floor(order.duration / (picked.length + 1)));
+  const rows = picked.map(skill => ({
+    name: skillLabels[skill] + '交付验收',
+    deliverable: skill,
+    startDay: 1,
+    endDay: span,
+    reviewDays: 2 + (order.duration % 4),
+  }));
+  rows.push({
+    name: '整体终验',
+    deliverable: 'review',
+    startDay: 1,
+    endDay: span,
+    reviewDays: 3 + (order.duration % 3),
+  });
+  return boundedWindow(rows, order.duration);
+}
+
 export function orderDetail(order) {
-  return {
+  const detail = {
     id: order.id,
     description: '本地示例：' + order.title + '，需交付可审核的数字产品。',
     deliverables: order.skills.map(skill => ({
@@ -53,6 +115,9 @@ export function orderDetail(order) {
       {name: '验收结算', day: order.duration, percent: 40},
     ],
   };
+  if (order.sector === 'culture') detail.mediaSchedule = mediaSchedule(order);
+  if (order.sector === 'industry') detail.acceptancePlan = acceptancePlan(order);
+  return detail;
 }
 
 export function normalizeQuery(input = {}) {

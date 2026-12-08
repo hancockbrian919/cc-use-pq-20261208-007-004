@@ -24,11 +24,13 @@ export function formatReport(report) {
     for (const check of result.assetChecks) {
       lines.push(formatCheck(check));
     }
+    lines.push(...formatChunkPlan(result.build));
     for (const sample of result.scenarios) {
       lines.push('Scenario ' + sample.scenario.name + ' (Chromium ' + sample.browserVersion + ')');
       for (const check of sample.checks) {
         lines.push(formatCheck(check));
       }
+      lines.push(...formatTransfer(sample));
     }
     lines.push('');
   }
@@ -44,6 +46,33 @@ export function formatReport(report) {
     }
   }
   return lines.join('\n') + '\n';
+}
+
+function formatChunkPlan(build) {
+  const plan = build.chunkPlan;
+  const lines = ['  Chunk plan (derived from emitted artifacts)'];
+  lines.push('    initial: ' + plan.initialScripts.join(', '));
+  lines.push('    shared across sectors: ' + plan.sharedScripts.join(', '));
+  for (const sector of ['culture', 'industry']) {
+    lines.push('    ' + sector + ' only: ' + plan.sectorScripts[sector].join(', '));
+  }
+  lines.push('    shared gzip ' + build.sharedGzipBytes + ' B · culture gzip ' +
+    build.sectorGzipBytes.culture + ' B · industry gzip ' + build.sectorGzipBytes.industry + ' B');
+  return lines;
+}
+
+function formatTransfer(sample) {
+  const lines = ['  Transfer attribution per sample (network bytes from actual artifacts)'];
+  for (const item of sample.transferEvidence) {
+    const sectors = item.sectorsVisited.join('+') || 'none';
+    lines.push('    sample ' + item.sample + ' [' + sectors + '] startup ' +
+      item.startupScriptTransferBytes + ' B, first industry detail ' +
+      item.firstDetailTransferBytes + ' B, cross-industry increment ' +
+      item.crossIndustryIncrementBytes + ' B, shared ' + item.sharedTransferBytes +
+      ' B, culture ' + item.sectorTransferBytes.culture + ' B, industry ' +
+      item.sectorTransferBytes.industry + ' B');
+  }
+  return lines;
 }
 
 function formatCheck(check) {

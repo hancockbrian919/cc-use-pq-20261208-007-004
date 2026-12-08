@@ -1,6 +1,6 @@
 import {chromium} from 'playwright-core';
 import {access} from 'node:fs/promises';
-import {selectOrders} from '../market/catalog.js';
+import {selectOrders, mediaSchedule, acceptancePlan} from '../market/catalog.js';
 import {serveBuild} from './server.js';
 import {CoverageRecorder, validateCoverage} from './coverage.js';
 import {buildMeasurement} from './measurements.js';
@@ -21,40 +21,64 @@ async function observeRows(page) {
   };
 }
 
-async function runFilter(page, scenario, orders) {
-  await page.locator('#sector').selectOption(scenario.sector);
+async function runFilter(page, step, orders) {
+  await page.evaluate(id => { window.__marketNextStep = id; }, step.id);
+  await page.locator('#sector').selectOption(step.sector);
   await page.locator('#filter').click();
-  await page.waitForFunction(() => performance.getEntriesByName('filter-ready').length > 0);
-  const expected = selectOrders(orders, {sector: scenario.sector});
+  await page.waitForFunction(id => performance.getEntriesByName(id + '-ready').length > 0, step.id);
+  const expected = selectOrders(orders, {sector: step.sector});
   const actual = await observeRows(page);
   mustEqual(actual.count, expected.length, 'filtered count');
   mustEqual(actual.ids, expected.slice(0, 30).map(order => order.id), 'filtered identities');
   return actual;
 }
 
-async function runDetail(page, filtered) {
+async function runDetail(page, step, filtered, orders) {
   const id = filtered.ids[0];
-  if (!id) throw new Error('detail scenario returned no orders');
-  await page.locator('[data-detail="' + id + '"]').click();
-  await page.waitForFunction(id => document.getElementById('panel').dataset.detailId === id, id);
-  const panel = page.locator('#panel');
-  mustEqual(await panel.locator('table tr').count(), 3, 'milestones');
-  const heading = await panel.locator('h2').textContent();
-  mustEqual(Boolean(heading), true, 'detail heading');
-  return id;
-}
-
-async function runComparison(page, filtered) {
-  const ids = filtered.ids.slice(0, 2);
-  if (!ids.length) throw new Error('comparison requires orders');
-  for (const id of ids) {
+  if (!id) throw new Error('detail step ' + step.id + ' returned no orders');
+  const order = orders.find(item => item.id === id);
+  mustEqual(order.sector, step.sector, 'detail sector confirmed from current order');
+  if (step.select) {
     await page.locator('[data-select="' + id + '"]').click();
   }
+  await page.evaluate(id => { window.__marketNextStep = id; }, step.id);
+  await page.locator('[data-detail="' + id + '"]').click();
+  await page.waitForFunction(([wanted, detailId]) => {
+    const panel = document.getElementById('panel');
+    return panel.dataset.detailId === detailId &&
+      (wanted === '' || panel.dataset.sectorDetail === wanted);
+  }, [step.sector, id]);
+  const panel = page.locator('#panel');
+  mustEqual(await panel.locator('table.shared-milestones tr').count(), 3, 'shared milestone rows');
+  const heading = await panel.locator('h2').textContent();
+  mustEqual(Boolean(heading), true, 'detail heading');
+  const expectedRows = step.sector === 'culture'
+    ? mediaSchedule(order).length : acceptancePlan(order).length;
+  mustEqual(await panel.getAttribute('data-sector-rows'), String(expectedRows),
+    'sector tooling row count');
+  mustEqual(await panel.locator('table.sector-' + step.sector + ' tr').count(),
+    expectedRows, 'sector tooling visible rows');
+  return {
+    id,
+    sector: step.sector,
+    orderSector: order.sector,
+    sectorRows: expectedRows,
+    selected: step.select ? id : null,
+  };
+}
+
+async function runCompare(page, step, expectedIds) {
+  await page.evaluate(id => { window.__marketNextStep = id; }, step.id);
   await page.locator('#compare').click();
-  await page.waitForFunction(count => document.getElementById('panel').dataset.comparisonCount === String(count), ids.length);
-  mustEqual(await page.locator('#selection-count').textContent(), String(ids.length), 'selection count');
-  mustEqual(await page.locator('#panel table tr').count(), ids.length + 1, 'comparison rows');
-  return ids;
+  await page.waitForFunction(([id, count]) =>
+    performance.getEntriesByName(id + '-ready').length > 0 &&
+    document.getElementById('panel').dataset.comparisonCount === String(count),
+  [step.id, expectedIds.length]);
+  mustEqual(await page.locator('#selection-count').textContent(),
+    String(expectedIds.length), 'selection count');
+  mustEqual(await page.locator('#panel table:not(.shared-milestones) tr').count(),
+    expectedIds.length + 1, 'comparison rows');
+  return [...expectedIds];
 }
 
 async function configurePage(context, page, scenario) {
@@ -129,17 +153,30 @@ export async function executeSample(browser, root, scenario, sample) {
     const first = await observeRows(page);
     mustEqual(first.count, expected.length, 'initial count');
     mustEqual(first.ids, expected.slice(0, 30).map(order => order.id), 'initial visible order IDs');
-    const observed = {initial: first};
+    const observed = {initial: first, steps: {}};
     const coverage = [await recorder.capture('startup')];
-    for (const action of scenario.actions) {
-      if (action === 'filter') observed.filtered = await runFilter(page, scenario, server.orders);
-      if (action === 'detail') observed.detailId = await runDetail(page, observed.filtered);
-      if (action === 'compare') observed.comparisonIds = await runComparison(page, observed.filtered);
-      coverage.push(await recorder.capture(action));
+    const filteredBySector = new Map();
+    const selectedIds = [];
+    for (const step of scenario.steps) {
+      let detail;
+      if (step.type === 'filter') {
+        observed.steps[step.id] = await runFilter(page, step, server.orders);
+        filteredBySector.set(step.sector, observed.steps[step.id]);
+      } else if (step.type === 'detail') {
+        const filtered = filteredBySector.get(step.sector);
+        detail = await runDetail(page, step, filtered, server.orders);
+        observed.steps[step.id] = detail;
+        if (detail.selected) selectedIds.push(detail.selected);
+      } else {
+        observed.steps[step.id] = {comparisonIds: await runCompare(page, step, selectedIds)};
+      }
+      coverage.push(await recorder.capture(step.id));
     }
+    // 比选跨行业订单时，保留两个行业的可见业务结果。
+    if (selectedIds.length) observed.comparisonIds = [...selectedIds];
     const raw = await collect(page);
     await recorder.stop();
-    validateCoverage(coverage, server.manifest, scenario.actions);
+    validateCoverage(coverage, server.manifest, scenario.steps.map(step => step.id));
     if (errors.length) throw new Error('browser failures: ' + errors.join('; '));
     return buildMeasurement({
       raw,

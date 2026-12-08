@@ -1,0 +1,6259 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-08T13:05:21.726Z",
+  "results": [
+    {
+      "build": {
+        "id": "151d01bae53d5877c381697e5ba21518ea26759500e3e56ade735c935ec1a513",
+        "variant": "single",
+        "initialBytes": 20368,
+        "initialGzipBytes": 5964,
+        "lazyBytes": 0,
+        "totalScriptBytes": 20368,
+        "initialScripts": [
+          "assets/page-8cad6c85.js"
+        ],
+        "lazyScripts": [],
+        "chunkPlan": {
+          "initialScripts": [
+            "assets/page-8cad6c85.js"
+          ],
+          "sharedScripts": [],
+          "sectorScripts": {
+            "culture": [],
+            "industry": []
+          }
+        },
+        "sharedGzipBytes": 0,
+        "sectorGzipBytes": {
+          "culture": 0,
+          "industry": 0
+        }
+      },
+      "budgets": {
+        "initialGzipBytes": 16000,
+        "totalScriptBytes": 60000,
+        "startupMs": 5500,
+        "filterMs": 700,
+        "detailMs": 3000,
+        "compareMs": 1200,
+        "startupTransferBytes": 700000,
+        "firstDetailTransferBytes": 40000,
+        "crossIndustryIncrementBytes": 25000,
+        "blockingMs": 700
+      },
+      "assetChecks": [
+        {
+          "metric": "initialGzipBytes",
+          "unit": "bytes",
+          "actual": 5964,
+          "limit": 16000,
+          "passed": true,
+          "excess": 0
+        },
+        {
+          "metric": "totalScriptBytes",
+          "unit": "bytes",
+          "actual": 20368,
+          "limit": 60000,
+          "passed": true,
+          "excess": 0
+        }
+      ],
+      "scenarios": [
+        {
+          "scenario": {
+            "name": "desk-cross-sector",
+            "orderCount": 240,
+            "sector": "culture",
+            "actions": [
+              "filter",
+              "detail",
+              "filter",
+              "detail",
+              "compare"
+            ],
+            "steps": [
+              {
+                "id": "filter-culture",
+                "type": "filter",
+                "sector": "culture"
+              },
+              {
+                "id": "detail-culture",
+                "type": "detail",
+                "sector": "culture",
+                "select": true
+              },
+              {
+                "id": "filter-industry",
+                "type": "filter",
+                "sector": "industry"
+              },
+              {
+                "id": "detail-industry",
+                "type": "detail",
+                "sector": "industry",
+                "select": true
+              },
+              {
+                "id": "compare",
+                "type": "compare"
+              }
+            ],
+            "latencyMs": 20,
+            "bandwidthKbps": 10000,
+            "cpuRate": 1,
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "samples": 2,
+            "detailDelayMs": 0
+          },
+          "browserVersion": "141.0.7390.37",
+          "metrics": {
+            "startupMs": {
+              "count": 2,
+              "min": 130.79999999981374,
+              "median": 130.79999999981374,
+              "p90": 137.59999999962747,
+              "max": 137.59999999962747
+            },
+            "filterMs": {
+              "count": 2,
+              "min": 1.1000000000931323,
+              "median": 1.1000000000931323,
+              "p90": 1.199999999254942,
+              "max": 1.199999999254942
+            },
+            "detailMs": {
+              "count": 2,
+              "min": 53.10000000009313,
+              "median": 53.10000000009313,
+              "p90": 55,
+              "max": 55
+            },
+            "compareMs": {
+              "count": 2,
+              "min": 0.2999999998137355,
+              "median": 0.2999999998137355,
+              "p90": 0.39999999990686774,
+              "max": 0.39999999990686774
+            },
+            "startupTransferBytes": {
+              "count": 2,
+              "min": 53439,
+              "median": 53439,
+              "p90": 53439,
+              "max": 53439
+            },
+            "firstDetailTransferBytes": {
+              "count": 2,
+              "min": 0,
+              "median": 0,
+              "p90": 0,
+              "max": 0
+            },
+            "blockingMs": {
+              "count": 2,
+              "min": 0,
+              "median": 0,
+              "p90": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "metric": "startupMs",
+              "unit": "ms",
+              "actual": 137.59999999962747,
+              "limit": 5500,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "filterMs",
+              "unit": "ms",
+              "actual": 1.199999999254942,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "detailMs",
+              "unit": "ms",
+              "actual": 55,
+              "limit": 3000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "compareMs",
+              "unit": "ms",
+              "actual": 0.39999999990686774,
+              "limit": 1200,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "startupTransferBytes",
+              "unit": "bytes",
+              "actual": 53439,
+              "limit": 700000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "firstDetailTransferBytes",
+              "unit": "bytes",
+              "actual": 0,
+              "limit": 40000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "blockingMs",
+              "unit": "ms",
+              "actual": 0,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            }
+          ],
+          "transferEvidence": [
+            {
+              "sample": 1,
+              "sectorsVisited": [
+                "culture",
+                "industry"
+              ],
+              "startupScriptTransferBytes": 6264,
+              "firstDetailTransferBytes": 0,
+              "crossIndustryIncrementBytes": 0,
+              "sectorTransferBytes": {
+                "culture": 0,
+                "industry": 0
+              },
+              "sharedTransferBytes": 0
+            },
+            {
+              "sample": 2,
+              "sectorsVisited": [
+                "culture",
+                "industry"
+              ],
+              "startupScriptTransferBytes": 6264,
+              "firstDetailTransferBytes": 0,
+              "crossIndustryIncrementBytes": 0,
+              "sectorTransferBytes": {
+                "culture": 0,
+                "industry": 0
+              },
+              "sharedTransferBytes": 0
+            }
+          ],
+          "passed": true
+        },
+        {
+          "scenario": {
+            "name": "desk-culture-only",
+            "orderCount": 240,
+            "sector": "culture",
+            "actions": [
+              "filter",
+              "detail"
+            ],
+            "steps": [
+              {
+                "id": "filter-culture",
+                "type": "filter",
+                "sector": "culture"
+              },
+              {
+                "id": "detail-culture",
+                "type": "detail",
+                "sector": "culture",
+                "select": false
+              }
+            ],
+            "latencyMs": 20,
+            "bandwidthKbps": 10000,
+            "cpuRate": 1,
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "samples": 1,
+            "detailDelayMs": 0
+          },
+          "browserVersion": "141.0.7390.37",
+          "metrics": {
+            "startupMs": {
+              "count": 1,
+              "min": 131.20000000018626,
+              "median": 131.20000000018626,
+              "p90": 131.20000000018626,
+              "max": 131.20000000018626
+            },
+            "filterMs": {
+              "count": 1,
+              "min": 0.599999999627471,
+              "median": 0.599999999627471,
+              "p90": 0.599999999627471,
+              "max": 0.599999999627471
+            },
+            "detailMs": {
+              "count": 1,
+              "min": 27.700000000186265,
+              "median": 27.700000000186265,
+              "p90": 27.700000000186265,
+              "max": 27.700000000186265
+            },
+            "startupTransferBytes": {
+              "count": 1,
+              "min": 53439,
+              "median": 53439,
+              "p90": 53439,
+              "max": 53439
+            },
+            "firstDetailTransferBytes": {
+              "count": 1,
+              "min": 0,
+              "median": 0,
+              "p90": 0,
+              "max": 0
+            },
+            "blockingMs": {
+              "count": 1,
+              "min": 0,
+              "median": 0,
+              "p90": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "metric": "startupMs",
+              "unit": "ms",
+              "actual": 131.20000000018626,
+              "limit": 5500,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "filterMs",
+              "unit": "ms",
+              "actual": 0.599999999627471,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "detailMs",
+              "unit": "ms",
+              "actual": 27.700000000186265,
+              "limit": 3000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "startupTransferBytes",
+              "unit": "bytes",
+              "actual": 53439,
+              "limit": 700000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "firstDetailTransferBytes",
+              "unit": "bytes",
+              "actual": 0,
+              "limit": 40000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "blockingMs",
+              "unit": "ms",
+              "actual": 0,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            }
+          ],
+          "transferEvidence": [
+            {
+              "sample": 1,
+              "sectorsVisited": [
+                "culture"
+              ],
+              "startupScriptTransferBytes": 6264,
+              "firstDetailTransferBytes": 0,
+              "crossIndustryIncrementBytes": 0,
+              "sectorTransferBytes": {
+                "culture": 0,
+                "industry": 0
+              },
+              "sharedTransferBytes": 0
+            }
+          ],
+          "passed": true
+        },
+        {
+          "scenario": {
+            "name": "desk-industry-only",
+            "orderCount": 240,
+            "sector": "industry",
+            "actions": [
+              "filter",
+              "detail"
+            ],
+            "steps": [
+              {
+                "id": "filter-industry",
+                "type": "filter",
+                "sector": "industry"
+              },
+              {
+                "id": "detail-industry",
+                "type": "detail",
+                "sector": "industry",
+                "select": false
+              }
+            ],
+            "latencyMs": 20,
+            "bandwidthKbps": 10000,
+            "cpuRate": 1,
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "samples": 1,
+            "detailDelayMs": 0
+          },
+          "browserVersion": "141.0.7390.37",
+          "metrics": {
+            "startupMs": {
+              "count": 1,
+              "min": 130.39999999990687,
+              "median": 130.39999999990687,
+              "p90": 130.39999999990687,
+              "max": 130.39999999990687
+            },
+            "filterMs": {
+              "count": 1,
+              "min": 0.6999999997206032,
+              "median": 0.6999999997206032,
+              "p90": 0.6999999997206032,
+              "max": 0.6999999997206032
+            },
+            "detailMs": {
+              "count": 1,
+              "min": 27.899999999906868,
+              "median": 27.899999999906868,
+              "p90": 27.899999999906868,
+              "max": 27.899999999906868
+            },
+            "startupTransferBytes": {
+              "count": 1,
+              "min": 53439,
+              "median": 53439,
+              "p90": 53439,
+              "max": 53439
+            },
+            "firstDetailTransferBytes": {
+              "count": 1,
+              "min": 0,
+              "median": 0,
+              "p90": 0,
+              "max": 0
+            },
+            "blockingMs": {
+              "count": 1,
+              "min": 0,
+              "median": 0,
+              "p90": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "metric": "startupMs",
+              "unit": "ms",
+              "actual": 130.39999999990687,
+              "limit": 5500,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "filterMs",
+              "unit": "ms",
+              "actual": 0.6999999997206032,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "detailMs",
+              "unit": "ms",
+              "actual": 27.899999999906868,
+              "limit": 3000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "startupTransferBytes",
+              "unit": "bytes",
+              "actual": 53439,
+              "limit": 700000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "firstDetailTransferBytes",
+              "unit": "bytes",
+              "actual": 0,
+              "limit": 40000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "blockingMs",
+              "unit": "ms",
+              "actual": 0,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            }
+          ],
+          "transferEvidence": [
+            {
+              "sample": 1,
+              "sectorsVisited": [
+                "industry"
+              ],
+              "startupScriptTransferBytes": 6264,
+              "firstDetailTransferBytes": 0,
+              "crossIndustryIncrementBytes": 0,
+              "sectorTransferBytes": {
+                "culture": 0,
+                "industry": 0
+              },
+              "sharedTransferBytes": 0
+            }
+          ],
+          "passed": true
+        },
+        {
+          "scenario": {
+            "name": "mobile-filter",
+            "orderCount": 1200,
+            "sector": "industry",
+            "actions": [
+              "filter"
+            ],
+            "steps": [
+              {
+                "id": "filter",
+                "type": "filter",
+                "sector": "industry"
+              }
+            ],
+            "latencyMs": 90,
+            "bandwidthKbps": 1800,
+            "cpuRate": 3,
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "samples": 2,
+            "detailDelayMs": 0
+          },
+          "browserVersion": "141.0.7390.37",
+          "metrics": {
+            "startupMs": {
+              "count": 2,
+              "min": 1343.6000000000931,
+              "median": 1343.6000000000931,
+              "p90": 1351.7000000001863,
+              "max": 1351.7000000001863
+            },
+            "filterMs": {
+              "count": 2,
+              "min": 2,
+              "median": 2,
+              "p90": 2.1999999997206032,
+              "max": 2.1999999997206032
+            },
+            "startupTransferBytes": {
+              "count": 2,
+              "min": 232348,
+              "median": 232348,
+              "p90": 232348,
+              "max": 232348
+            },
+            "firstDetailTransferBytes": {
+              "count": 2,
+              "min": 0,
+              "median": 0,
+              "p90": 0,
+              "max": 0
+            },
+            "blockingMs": {
+              "count": 2,
+              "min": 0,
+              "median": 0,
+              "p90": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "metric": "startupMs",
+              "unit": "ms",
+              "actual": 1351.7000000001863,
+              "limit": 5500,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "filterMs",
+              "unit": "ms",
+              "actual": 2.1999999997206032,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "startupTransferBytes",
+              "unit": "bytes",
+              "actual": 232348,
+              "limit": 700000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "firstDetailTransferBytes",
+              "unit": "bytes",
+              "actual": 0,
+              "limit": 40000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "blockingMs",
+              "unit": "ms",
+              "actual": 0,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            }
+          ],
+          "transferEvidence": [
+            {
+              "sample": 1,
+              "sectorsVisited": [],
+              "startupScriptTransferBytes": 6264,
+              "firstDetailTransferBytes": 0,
+              "crossIndustryIncrementBytes": 0,
+              "sectorTransferBytes": {
+                "culture": 0,
+                "industry": 0
+              },
+              "sharedTransferBytes": 0
+            },
+            {
+              "sample": 2,
+              "sectorsVisited": [],
+              "startupScriptTransferBytes": 6264,
+              "firstDetailTransferBytes": 0,
+              "crossIndustryIncrementBytes": 0,
+              "sectorTransferBytes": {
+                "culture": 0,
+                "industry": 0
+              },
+              "sharedTransferBytes": 0
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "build": {
+        "id": "b53eaf4bb54ba4316de69e43f79d99870b8d2f1d930b7cd7458e10d5e1364a07",
+        "variant": "split",
+        "initialBytes": 13599,
+        "initialGzipBytes": 4367,
+        "lazyBytes": 6698,
+        "totalScriptBytes": 20297,
+        "initialScripts": [
+          "assets/page-d5b51e88.js"
+        ],
+        "lazyScripts": [
+          "assets/culture-6b689b3a.js",
+          "assets/detail-48ab7c15.js",
+          "assets/industry-f550f566.js"
+        ],
+        "chunkPlan": {
+          "initialScripts": [
+            "assets/page-d5b51e88.js"
+          ],
+          "sharedScripts": [
+            "assets/detail-48ab7c15.js"
+          ],
+          "sectorScripts": {
+            "culture": [
+              "assets/culture-6b689b3a.js"
+            ],
+            "industry": [
+              "assets/industry-f550f566.js"
+            ]
+          }
+        },
+        "sharedGzipBytes": 1511,
+        "sectorGzipBytes": {
+          "culture": 683,
+          "industry": 708
+        }
+      },
+      "budgets": {
+        "initialGzipBytes": 16000,
+        "totalScriptBytes": 60000,
+        "startupMs": 5500,
+        "filterMs": 700,
+        "detailMs": 3000,
+        "compareMs": 1200,
+        "startupTransferBytes": 700000,
+        "firstDetailTransferBytes": 40000,
+        "crossIndustryIncrementBytes": 25000,
+        "blockingMs": 700
+      },
+      "assetChecks": [
+        {
+          "metric": "initialGzipBytes",
+          "unit": "bytes",
+          "actual": 4367,
+          "limit": 16000,
+          "passed": true,
+          "excess": 0
+        },
+        {
+          "metric": "totalScriptBytes",
+          "unit": "bytes",
+          "actual": 20297,
+          "limit": 60000,
+          "passed": true,
+          "excess": 0
+        }
+      ],
+      "scenarios": [
+        {
+          "scenario": {
+            "name": "desk-cross-sector",
+            "orderCount": 240,
+            "sector": "culture",
+            "actions": [
+              "filter",
+              "detail",
+              "filter",
+              "detail",
+              "compare"
+            ],
+            "steps": [
+              {
+                "id": "filter-culture",
+                "type": "filter",
+                "sector": "culture"
+              },
+              {
+                "id": "detail-culture",
+                "type": "detail",
+                "sector": "culture",
+                "select": true
+              },
+              {
+                "id": "filter-industry",
+                "type": "filter",
+                "sector": "industry"
+              },
+              {
+                "id": "detail-industry",
+                "type": "detail",
+                "sector": "industry",
+                "select": true
+              },
+              {
+                "id": "compare",
+                "type": "compare"
+              }
+            ],
+            "latencyMs": 20,
+            "bandwidthKbps": 10000,
+            "cpuRate": 1,
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "samples": 2,
+            "detailDelayMs": 0
+          },
+          "browserVersion": "141.0.7390.37",
+          "metrics": {
+            "startupMs": {
+              "count": 2,
+              "min": 132.60000000009313,
+              "median": 132.60000000009313,
+              "p90": 134,
+              "max": 134
+            },
+            "filterMs": {
+              "count": 2,
+              "min": 1.1000000000931323,
+              "median": 1.1000000000931323,
+              "p90": 1.2000000001862645,
+              "max": 1.2000000001862645
+            },
+            "detailMs": {
+              "count": 2,
+              "min": 110.20000000018626,
+              "median": 110.20000000018626,
+              "p90": 112.3000000002794,
+              "max": 112.3000000002794
+            },
+            "compareMs": {
+              "count": 2,
+              "min": 13.599999999627471,
+              "median": 13.599999999627471,
+              "p90": 15,
+              "max": 15
+            },
+            "startupTransferBytes": {
+              "count": 2,
+              "min": 51843,
+              "median": 51843,
+              "p90": 51843,
+              "max": 51843
+            },
+            "firstDetailTransferBytes": {
+              "count": 2,
+              "min": 2794,
+              "median": 2794,
+              "p90": 2794,
+              "max": 2794
+            },
+            "crossIndustryIncrementBytes": {
+              "count": 2,
+              "min": 1008,
+              "median": 1008,
+              "p90": 1008,
+              "max": 1008
+            },
+            "blockingMs": {
+              "count": 2,
+              "min": 0,
+              "median": 0,
+              "p90": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "metric": "startupMs",
+              "unit": "ms",
+              "actual": 134,
+              "limit": 5500,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "filterMs",
+              "unit": "ms",
+              "actual": 1.2000000001862645,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "detailMs",
+              "unit": "ms",
+              "actual": 112.3000000002794,
+              "limit": 3000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "compareMs",
+              "unit": "ms",
+              "actual": 15,
+              "limit": 1200,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "startupTransferBytes",
+              "unit": "bytes",
+              "actual": 51843,
+              "limit": 700000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "firstDetailTransferBytes",
+              "unit": "bytes",
+              "actual": 2794,
+              "limit": 40000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "crossIndustryIncrementBytes",
+              "unit": "bytes",
+              "actual": 1008,
+              "limit": 25000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "blockingMs",
+              "unit": "ms",
+              "actual": 0,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            }
+          ],
+          "transferEvidence": [
+            {
+              "sample": 1,
+              "sectorsVisited": [
+                "culture",
+                "industry"
+              ],
+              "startupScriptTransferBytes": 4667,
+              "firstDetailTransferBytes": 2794,
+              "crossIndustryIncrementBytes": 1008,
+              "sectorTransferBytes": {
+                "culture": 983,
+                "industry": 1008
+              },
+              "sharedTransferBytes": 1811
+            },
+            {
+              "sample": 2,
+              "sectorsVisited": [
+                "culture",
+                "industry"
+              ],
+              "startupScriptTransferBytes": 4667,
+              "firstDetailTransferBytes": 2794,
+              "crossIndustryIncrementBytes": 1008,
+              "sectorTransferBytes": {
+                "culture": 983,
+                "industry": 1008
+              },
+              "sharedTransferBytes": 1811
+            }
+          ],
+          "passed": true
+        },
+        {
+          "scenario": {
+            "name": "desk-culture-only",
+            "orderCount": 240,
+            "sector": "culture",
+            "actions": [
+              "filter",
+              "detail"
+            ],
+            "steps": [
+              {
+                "id": "filter-culture",
+                "type": "filter",
+                "sector": "culture"
+              },
+              {
+                "id": "detail-culture",
+                "type": "detail",
+                "sector": "culture",
+                "select": false
+              }
+            ],
+            "latencyMs": 20,
+            "bandwidthKbps": 10000,
+            "cpuRate": 1,
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "samples": 1,
+            "detailDelayMs": 0
+          },
+          "browserVersion": "141.0.7390.37",
+          "metrics": {
+            "startupMs": {
+              "count": 1,
+              "min": 133.29999999981374,
+              "median": 133.29999999981374,
+              "p90": 133.29999999981374,
+              "max": 133.29999999981374
+            },
+            "filterMs": {
+              "count": 1,
+              "min": 0.5,
+              "median": 0.5,
+              "p90": 0.5,
+              "max": 0.5
+            },
+            "detailMs": {
+              "count": 1,
+              "min": 52.5,
+              "median": 52.5,
+              "p90": 52.5,
+              "max": 52.5
+            },
+            "startupTransferBytes": {
+              "count": 1,
+              "min": 51843,
+              "median": 51843,
+              "p90": 51843,
+              "max": 51843
+            },
+            "firstDetailTransferBytes": {
+              "count": 1,
+              "min": 2794,
+              "median": 2794,
+              "p90": 2794,
+              "max": 2794
+            },
+            "blockingMs": {
+              "count": 1,
+              "min": 0,
+              "median": 0,
+              "p90": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "metric": "startupMs",
+              "unit": "ms",
+              "actual": 133.29999999981374,
+              "limit": 5500,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "filterMs",
+              "unit": "ms",
+              "actual": 0.5,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "detailMs",
+              "unit": "ms",
+              "actual": 52.5,
+              "limit": 3000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "startupTransferBytes",
+              "unit": "bytes",
+              "actual": 51843,
+              "limit": 700000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "firstDetailTransferBytes",
+              "unit": "bytes",
+              "actual": 2794,
+              "limit": 40000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "blockingMs",
+              "unit": "ms",
+              "actual": 0,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            }
+          ],
+          "transferEvidence": [
+            {
+              "sample": 1,
+              "sectorsVisited": [
+                "culture"
+              ],
+              "startupScriptTransferBytes": 4667,
+              "firstDetailTransferBytes": 2794,
+              "crossIndustryIncrementBytes": 0,
+              "sectorTransferBytes": {
+                "culture": 983,
+                "industry": 0
+              },
+              "sharedTransferBytes": 1811
+            }
+          ],
+          "passed": true
+        },
+        {
+          "scenario": {
+            "name": "desk-industry-only",
+            "orderCount": 240,
+            "sector": "industry",
+            "actions": [
+              "filter",
+              "detail"
+            ],
+            "steps": [
+              {
+                "id": "filter-industry",
+                "type": "filter",
+                "sector": "industry"
+              },
+              {
+                "id": "detail-industry",
+                "type": "detail",
+                "sector": "industry",
+                "select": false
+              }
+            ],
+            "latencyMs": 20,
+            "bandwidthKbps": 10000,
+            "cpuRate": 1,
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "samples": 1,
+            "detailDelayMs": 0
+          },
+          "browserVersion": "141.0.7390.37",
+          "metrics": {
+            "startupMs": {
+              "count": 1,
+              "min": 129,
+              "median": 129,
+              "p90": 129,
+              "max": 129
+            },
+            "filterMs": {
+              "count": 1,
+              "min": 0.6000000000931323,
+              "median": 0.6000000000931323,
+              "p90": 0.6000000000931323,
+              "max": 0.6000000000931323
+            },
+            "detailMs": {
+              "count": 1,
+              "min": 60.799999999813735,
+              "median": 60.799999999813735,
+              "p90": 60.799999999813735,
+              "max": 60.799999999813735
+            },
+            "startupTransferBytes": {
+              "count": 1,
+              "min": 51843,
+              "median": 51843,
+              "p90": 51843,
+              "max": 51843
+            },
+            "firstDetailTransferBytes": {
+              "count": 1,
+              "min": 2819,
+              "median": 2819,
+              "p90": 2819,
+              "max": 2819
+            },
+            "blockingMs": {
+              "count": 1,
+              "min": 0,
+              "median": 0,
+              "p90": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "metric": "startupMs",
+              "unit": "ms",
+              "actual": 129,
+              "limit": 5500,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "filterMs",
+              "unit": "ms",
+              "actual": 0.6000000000931323,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "detailMs",
+              "unit": "ms",
+              "actual": 60.799999999813735,
+              "limit": 3000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "startupTransferBytes",
+              "unit": "bytes",
+              "actual": 51843,
+              "limit": 700000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "firstDetailTransferBytes",
+              "unit": "bytes",
+              "actual": 2819,
+              "limit": 40000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "blockingMs",
+              "unit": "ms",
+              "actual": 0,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            }
+          ],
+          "transferEvidence": [
+            {
+              "sample": 1,
+              "sectorsVisited": [
+                "industry"
+              ],
+              "startupScriptTransferBytes": 4667,
+              "firstDetailTransferBytes": 2819,
+              "crossIndustryIncrementBytes": 0,
+              "sectorTransferBytes": {
+                "culture": 0,
+                "industry": 1008
+              },
+              "sharedTransferBytes": 1811
+            }
+          ],
+          "passed": true
+        },
+        {
+          "scenario": {
+            "name": "mobile-filter",
+            "orderCount": 1200,
+            "sector": "industry",
+            "actions": [
+              "filter"
+            ],
+            "steps": [
+              {
+                "id": "filter",
+                "type": "filter",
+                "sector": "industry"
+              }
+            ],
+            "latencyMs": 90,
+            "bandwidthKbps": 1800,
+            "cpuRate": 3,
+            "viewport": {
+              "width": 390,
+              "height": 844
+            },
+            "samples": 2,
+            "detailDelayMs": 0
+          },
+          "browserVersion": "141.0.7390.37",
+          "metrics": {
+            "startupMs": {
+              "count": 2,
+              "min": 1343.8999999999069,
+              "median": 1343.8999999999069,
+              "p90": 1346.3000000002794,
+              "max": 1346.3000000002794
+            },
+            "filterMs": {
+              "count": 2,
+              "min": 2.5,
+              "median": 2.5,
+              "p90": 2.5,
+              "max": 2.5
+            },
+            "startupTransferBytes": {
+              "count": 2,
+              "min": 230752,
+              "median": 230752,
+              "p90": 230752,
+              "max": 230752
+            },
+            "firstDetailTransferBytes": {
+              "count": 2,
+              "min": 0,
+              "median": 0,
+              "p90": 0,
+              "max": 0
+            },
+            "blockingMs": {
+              "count": 2,
+              "min": 0,
+              "median": 0,
+              "p90": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "metric": "startupMs",
+              "unit": "ms",
+              "actual": 1346.3000000002794,
+              "limit": 5500,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "filterMs",
+              "unit": "ms",
+              "actual": 2.5,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "startupTransferBytes",
+              "unit": "bytes",
+              "actual": 230752,
+              "limit": 700000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "firstDetailTransferBytes",
+              "unit": "bytes",
+              "actual": 0,
+              "limit": 40000,
+              "passed": true,
+              "excess": 0
+            },
+            {
+              "metric": "blockingMs",
+              "unit": "ms",
+              "actual": 0,
+              "limit": 700,
+              "passed": true,
+              "excess": 0
+            }
+          ],
+          "transferEvidence": [
+            {
+              "sample": 1,
+              "sectorsVisited": [],
+              "startupScriptTransferBytes": 4667,
+              "firstDetailTransferBytes": 0,
+              "crossIndustryIncrementBytes": 0,
+              "sectorTransferBytes": {
+                "culture": 0,
+                "industry": 0
+              },
+              "sharedTransferBytes": 0
+            },
+            {
+              "sample": 2,
+              "sectorsVisited": [],
+              "startupScriptTransferBytes": 4667,
+              "firstDetailTransferBytes": 0,
+              "crossIndustryIncrementBytes": 0,
+              "sectorTransferBytes": {
+                "culture": 0,
+                "industry": 0
+              },
+              "sharedTransferBytes": 0
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "evidence": [
+    {
+      "manifest": {
+        "schema": 1,
+        "variant": "single",
+        "entry": "assets/page-8cad6c85.js",
+        "assets": {
+          "assets/page-8cad6c85.js": {
+            "type": "script",
+            "bytes": 20368,
+            "gzipBytes": 5964,
+            "sha256": "f43738f756ba049fc66847514236d85b1048ae9b1a096bf25e5481b7e4c5c02b",
+            "imports": [],
+            "modules": [
+              {
+                "source": "src/market/catalog.js",
+                "bytes": 3305
+              },
+              {
+                "source": "src/market/detail.js",
+                "bytes": 3677
+              },
+              {
+                "source": "src/market/page.js",
+                "bytes": 7593
+              },
+              {
+                "source": "src/market/sectors/culture.js",
+                "bytes": 1067
+              },
+              {
+                "source": "src/market/sectors/industry.js",
+                "bytes": 1173
+              },
+              {
+                "source": "src/market/state.js",
+                "bytes": 2219
+              }
+            ]
+          },
+          "index.html": {
+            "type": "document",
+            "bytes": 1647,
+            "gzipBytes": 893,
+            "sha256": "8a6c191a0b0d25c05d620966e2a3aeda40c8b86fd806862d9a034be12c5c28ee",
+            "imports": [],
+            "modules": []
+          },
+          "market.css": {
+            "type": "style",
+            "bytes": 2085,
+            "gzipBytes": 892,
+            "sha256": "bc3a14138e946d178424bc322960520db1727a5c2c51ab84b9c6d3daea2e349f",
+            "imports": [],
+            "modules": []
+          }
+        },
+        "chunkPlan": {
+          "initialScripts": [
+            "assets/page-8cad6c85.js"
+          ],
+          "sharedScripts": [],
+          "sectorScripts": {
+            "culture": [],
+            "industry": []
+          }
+        },
+        "id": "151d01bae53d5877c381697e5ba21518ea26759500e3e56ade735c935ec1a513"
+      },
+      "measurements": [
+        {
+          "schema": 1,
+          "buildId": "151d01bae53d5877c381697e5ba21518ea26759500e3e56ade735c935ec1a513",
+          "variant": "single",
+          "scenario": "desk-cross-sector",
+          "sample": 1,
+          "browserVersion": "141.0.7390.37",
+          "durations": {
+            "startup": 137.59999999962747,
+            "filter-culture": 0.6000000000931323,
+            "detail-culture": 26.299999999813735,
+            "filter-industry": 0.5,
+            "detail-industry": 26.800000000279397,
+            "compare": 0.2999999998137355
+          },
+          "resources": [
+            {
+              "name": "market.css",
+              "kind": "style",
+              "phase": "startup",
+              "startMs": 30.899999999906868,
+              "durationMs": 28.199999999720603,
+              "transferBytes": 1192,
+              "encodedBytes": 892,
+              "decodedBytes": 2085,
+              "cached": false
+            },
+            {
+              "name": "assets/page-8cad6c85.js",
+              "kind": "script",
+              "phase": "startup",
+              "startMs": 31,
+              "durationMs": 32.299999999813735,
+              "transferBytes": 6264,
+              "encodedBytes": 5964,
+              "decodedBytes": 20368,
+              "cached": false,
+              "role": "initial"
+            },
+            {
+              "name": "api/orders",
+              "kind": "data",
+              "phase": "startup",
+              "startMs": 76.59999999962747,
+              "durationMs": 59.40000000037253,
+              "transferBytes": 44790,
+              "encodedBytes": 44490,
+              "decodedBytes": 44490,
+              "cached": false
+            },
+            {
+              "name": "favicon.ico",
+              "kind": "other",
+              "phase": "startup",
+              "startMs": 80.59999999962747,
+              "durationMs": 1.900000000372529,
+              "transferBytes": 0,
+              "encodedBytes": 0,
+              "decodedBytes": 0,
+              "cached": false
+            },
+            {
+              "name": "api/orders/OP-00237",
+              "kind": "data",
+              "phase": "detail-culture",
+              "startMs": 271.39999999990687,
+              "durationMs": 25.299999999813735,
+              "transferBytes": 844,
+              "encodedBytes": 544,
+              "decodedBytes": 544,
+              "cached": false
+            },
+            {
+              "name": "api/orders/OP-00239",
+              "kind": "data",
+              "phase": "detail-industry",
+              "startMs": 404.29999999981374,
+              "durationMs": 25.899999999906868,
+              "transferBytes": 883,
+              "encodedBytes": 583,
+              "decodedBytes": 583,
+              "cached": false
+            }
+          ],
+          "grouped": {
+            "startup": {
+              "requests": 4,
+              "scriptDecodedBytes": 20368,
+              "scriptTransferBytes": 6264,
+              "transferBytes": 52246,
+              "dataTransferBytes": 44790,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/page-8cad6c85.js"
+              ]
+            },
+            "filter-culture": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "detail-culture": {
+              "requests": 1,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 844,
+              "dataTransferBytes": 844,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "filter-industry": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "detail-industry": {
+              "requests": 1,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 883,
+              "dataTransferBytes": 883,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "compare": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            }
+          },
+          "transferPlan": {
+            "startupScriptTransferBytes": 6264,
+            "startupScriptEncodedBytes": 5964,
+            "sharedTransferBytes": 0,
+            "sectorTransferBytes": {
+              "culture": 0,
+              "industry": 0
+            },
+            "firstDetailTransferBytes": 0,
+            "crossIndustryIncrementBytes": 0,
+            "sectorsVisited": [
+              "culture",
+              "industry"
+            ]
+          },
+          "longTasks": {
+            "startup": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter-culture": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "detail-culture": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter-industry": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "detail-industry": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "compare": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            }
+          },
+          "observed": {
+            "initial": {
+              "count": 218,
+              "ids": [
+                "OP-00240",
+                "OP-00239",
+                "OP-00238",
+                "OP-00237",
+                "OP-00236",
+                "OP-00235",
+                "OP-00234",
+                "OP-00233",
+                "OP-00231",
+                "OP-00230",
+                "OP-00229",
+                "OP-00228",
+                "OP-00227",
+                "OP-00226",
+                "OP-00225",
+                "OP-00224",
+                "OP-00223",
+                "OP-00222",
+                "OP-00220",
+                "OP-00219",
+                "OP-00218",
+                "OP-00217",
+                "OP-00216",
+                "OP-00215",
+                "OP-00214",
+                "OP-00213",
+                "OP-00212",
+                "OP-00211",
+                "OP-00209",
+                "OP-00208"
+              ]
+            },
+            "steps": {
+              "filter-culture": {
+                "count": 54,
+                "ids": [
+                  "OP-00237",
+                  "OP-00233",
+                  "OP-00229",
+                  "OP-00225",
+                  "OP-00217",
+                  "OP-00213",
+                  "OP-00209",
+                  "OP-00205",
+                  "OP-00201",
+                  "OP-00197",
+                  "OP-00193",
+                  "OP-00189",
+                  "OP-00185",
+                  "OP-00181",
+                  "OP-00173",
+                  "OP-00169",
+                  "OP-00165",
+                  "OP-00161",
+                  "OP-00157",
+                  "OP-00153",
+                  "OP-00149",
+                  "OP-00145",
+                  "OP-00141",
+                  "OP-00137",
+                  "OP-00129",
+                  "OP-00125",
+                  "OP-00121",
+                  "OP-00117",
+                  "OP-00113",
+                  "OP-00109"
+                ]
+              },
+              "detail-culture": {
+                "id": "OP-00237",
+                "sector": "culture",
+                "orderSector": "culture",
+                "sectorRows": 2,
+                "selected": "OP-00237"
+              },
+              "filter-industry": {
+                "count": 55,
+                "ids": [
+                  "OP-00239",
+                  "OP-00235",
+                  "OP-00231",
+                  "OP-00227",
+                  "OP-00223",
+                  "OP-00219",
+                  "OP-00215",
+                  "OP-00211",
+                  "OP-00207",
+                  "OP-00203",
+                  "OP-00195",
+                  "OP-00191",
+                  "OP-00187",
+                  "OP-00183",
+                  "OP-00179",
+                  "OP-00175",
+                  "OP-00171",
+                  "OP-00167",
+                  "OP-00163",
+                  "OP-00159",
+                  "OP-00151",
+                  "OP-00147",
+                  "OP-00143",
+                  "OP-00139",
+                  "OP-00135",
+                  "OP-00131",
+                  "OP-00127",
+                  "OP-00123",
+                  "OP-00119",
+                  "OP-00115"
+                ]
+              },
+              "detail-industry": {
+                "id": "OP-00239",
+                "sector": "industry",
+                "orderSector": "industry",
+                "sectorRows": 2,
+                "selected": "OP-00239"
+              },
+              "compare": {
+                "comparisonIds": [
+                  "OP-00237",
+                  "OP-00239"
+                ]
+              }
+            },
+            "comparisonIds": [
+              "OP-00237",
+              "OP-00239"
+            ]
+          },
+          "coverage": [
+            {
+              "phase": "startup",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 7921,
+                  "newlyUsed": 7921
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 7921
+                }
+              ]
+            },
+            {
+              "phase": "filter-culture",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 8736,
+                  "newlyUsed": 815
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 8736
+                }
+              ]
+            },
+            {
+              "phase": "detail-culture",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 13646,
+                  "newlyUsed": 4910
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 13646
+                }
+              ]
+            },
+            {
+              "phase": "filter-industry",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 13646,
+                  "newlyUsed": 0
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 13646
+                }
+              ]
+            },
+            {
+              "phase": "detail-industry",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 14806,
+                  "newlyUsed": 1160
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 14806
+                }
+              ]
+            },
+            {
+              "phase": "compare",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 16980,
+                  "newlyUsed": 2174
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 16980
+                }
+              ]
+            }
+          ],
+          "navigation": {
+            "domContentLoaded": 76.59999999962747,
+            "responseEnd": 29.09999999962747,
+            "transferBytes": 1193
+          },
+          "history": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 893,
+              "elapsedMs": 0.9462500000000205
+            },
+            {
+              "path": "/market.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 892,
+              "elapsedMs": 0.24741599999998698
+            },
+            {
+              "path": "/assets/page-8cad6c85.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 5964,
+              "elapsedMs": 0.09137500000002774
+            },
+            {
+              "path": "/api/orders",
+              "method": "GET",
+              "status": 200,
+              "bytes": 44490,
+              "elapsedMs": 0.2927909999999656
+            },
+            {
+              "path": "/api/orders/OP-00237",
+              "method": "GET",
+              "status": 200,
+              "bytes": 544,
+              "elapsedMs": 0.44612499999993815
+            },
+            {
+              "path": "/api/orders/OP-00239",
+              "method": "GET",
+              "status": 200,
+              "bytes": 583,
+              "elapsedMs": 0.37620800000001964
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "buildId": "151d01bae53d5877c381697e5ba21518ea26759500e3e56ade735c935ec1a513",
+          "variant": "single",
+          "scenario": "desk-cross-sector",
+          "sample": 2,
+          "browserVersion": "141.0.7390.37",
+          "durations": {
+            "startup": 130.79999999981374,
+            "filter-culture": 0.599999999627471,
+            "detail-culture": 28.299999999813735,
+            "filter-industry": 0.599999999627471,
+            "detail-industry": 26.700000000186265,
+            "compare": 0.39999999990686774
+          },
+          "resources": [
+            {
+              "name": "market.css",
+              "kind": "style",
+              "phase": "startup",
+              "startMs": 26.699999999720603,
+              "durationMs": 24.90000000037253,
+              "transferBytes": 1192,
+              "encodedBytes": 892,
+              "decodedBytes": 2085,
+              "cached": false
+            },
+            {
+              "name": "assets/page-8cad6c85.js",
+              "kind": "script",
+              "phase": "startup",
+              "startMs": 26.899999999906868,
+              "durationMs": 30.5,
+              "transferBytes": 6264,
+              "encodedBytes": 5964,
+              "decodedBytes": 20368,
+              "cached": false,
+              "role": "initial"
+            },
+            {
+              "name": "api/orders",
+              "kind": "data",
+              "phase": "startup",
+              "startMs": 68.5,
+              "durationMs": 60.5,
+              "transferBytes": 44790,
+              "encodedBytes": 44490,
+              "decodedBytes": 44490,
+              "cached": false
+            },
+            {
+              "name": "favicon.ico",
+              "kind": "other",
+              "phase": "startup",
+              "startMs": 79.79999999981374,
+              "durationMs": 0.6000000000931323,
+              "transferBytes": 0,
+              "encodedBytes": 0,
+              "decodedBytes": 0,
+              "cached": false
+            },
+            {
+              "name": "api/orders/OP-00237",
+              "kind": "data",
+              "phase": "detail-culture",
+              "startMs": 251.6999999997206,
+              "durationMs": 27.300000000279397,
+              "transferBytes": 844,
+              "encodedBytes": 544,
+              "decodedBytes": 544,
+              "cached": false
+            },
+            {
+              "name": "api/orders/OP-00239",
+              "kind": "data",
+              "phase": "detail-industry",
+              "startMs": 382.39999999990687,
+              "durationMs": 25.700000000186265,
+              "transferBytes": 883,
+              "encodedBytes": 583,
+              "decodedBytes": 583,
+              "cached": false
+            }
+          ],
+          "grouped": {
+            "startup": {
+              "requests": 4,
+              "scriptDecodedBytes": 20368,
+              "scriptTransferBytes": 6264,
+              "transferBytes": 52246,
+              "dataTransferBytes": 44790,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/page-8cad6c85.js"
+              ]
+            },
+            "filter-culture": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "detail-culture": {
+              "requests": 1,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 844,
+              "dataTransferBytes": 844,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "filter-industry": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "detail-industry": {
+              "requests": 1,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 883,
+              "dataTransferBytes": 883,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "compare": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            }
+          },
+          "transferPlan": {
+            "startupScriptTransferBytes": 6264,
+            "startupScriptEncodedBytes": 5964,
+            "sharedTransferBytes": 0,
+            "sectorTransferBytes": {
+              "culture": 0,
+              "industry": 0
+            },
+            "firstDetailTransferBytes": 0,
+            "crossIndustryIncrementBytes": 0,
+            "sectorsVisited": [
+              "culture",
+              "industry"
+            ]
+          },
+          "longTasks": {
+            "startup": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter-culture": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "detail-culture": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter-industry": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "detail-industry": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "compare": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            }
+          },
+          "observed": {
+            "initial": {
+              "count": 218,
+              "ids": [
+                "OP-00240",
+                "OP-00239",
+                "OP-00238",
+                "OP-00237",
+                "OP-00236",
+                "OP-00235",
+                "OP-00234",
+                "OP-00233",
+                "OP-00231",
+                "OP-00230",
+                "OP-00229",
+                "OP-00228",
+                "OP-00227",
+                "OP-00226",
+                "OP-00225",
+                "OP-00224",
+                "OP-00223",
+                "OP-00222",
+                "OP-00220",
+                "OP-00219",
+                "OP-00218",
+                "OP-00217",
+                "OP-00216",
+                "OP-00215",
+                "OP-00214",
+                "OP-00213",
+                "OP-00212",
+                "OP-00211",
+                "OP-00209",
+                "OP-00208"
+              ]
+            },
+            "steps": {
+              "filter-culture": {
+                "count": 54,
+                "ids": [
+                  "OP-00237",
+                  "OP-00233",
+                  "OP-00229",
+                  "OP-00225",
+                  "OP-00217",
+                  "OP-00213",
+                  "OP-00209",
+                  "OP-00205",
+                  "OP-00201",
+                  "OP-00197",
+                  "OP-00193",
+                  "OP-00189",
+                  "OP-00185",
+                  "OP-00181",
+                  "OP-00173",
+                  "OP-00169",
+                  "OP-00165",
+                  "OP-00161",
+                  "OP-00157",
+                  "OP-00153",
+                  "OP-00149",
+                  "OP-00145",
+                  "OP-00141",
+                  "OP-00137",
+                  "OP-00129",
+                  "OP-00125",
+                  "OP-00121",
+                  "OP-00117",
+                  "OP-00113",
+                  "OP-00109"
+                ]
+              },
+              "detail-culture": {
+                "id": "OP-00237",
+                "sector": "culture",
+                "orderSector": "culture",
+                "sectorRows": 2,
+                "selected": "OP-00237"
+              },
+              "filter-industry": {
+                "count": 55,
+                "ids": [
+                  "OP-00239",
+                  "OP-00235",
+                  "OP-00231",
+                  "OP-00227",
+                  "OP-00223",
+                  "OP-00219",
+                  "OP-00215",
+                  "OP-00211",
+                  "OP-00207",
+                  "OP-00203",
+                  "OP-00195",
+                  "OP-00191",
+                  "OP-00187",
+                  "OP-00183",
+                  "OP-00179",
+                  "OP-00175",
+                  "OP-00171",
+                  "OP-00167",
+                  "OP-00163",
+                  "OP-00159",
+                  "OP-00151",
+                  "OP-00147",
+                  "OP-00143",
+                  "OP-00139",
+                  "OP-00135",
+                  "OP-00131",
+                  "OP-00127",
+                  "OP-00123",
+                  "OP-00119",
+                  "OP-00115"
+                ]
+              },
+              "detail-industry": {
+                "id": "OP-00239",
+                "sector": "industry",
+                "orderSector": "industry",
+                "sectorRows": 2,
+                "selected": "OP-00239"
+              },
+              "compare": {
+                "comparisonIds": [
+                  "OP-00237",
+                  "OP-00239"
+                ]
+              }
+            },
+            "comparisonIds": [
+              "OP-00237",
+              "OP-00239"
+            ]
+          },
+          "coverage": [
+            {
+              "phase": "startup",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 7921,
+                  "newlyUsed": 7921
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 7921
+                }
+              ]
+            },
+            {
+              "phase": "filter-culture",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 8736,
+                  "newlyUsed": 815
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 8736
+                }
+              ]
+            },
+            {
+              "phase": "detail-culture",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 13646,
+                  "newlyUsed": 4910
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 13646
+                }
+              ]
+            },
+            {
+              "phase": "filter-industry",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 13646,
+                  "newlyUsed": 0
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 13646
+                }
+              ]
+            },
+            {
+              "phase": "detail-industry",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 14806,
+                  "newlyUsed": 1160
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 14806
+                }
+              ]
+            },
+            {
+              "phase": "compare",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 16980,
+                  "newlyUsed": 2174
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 16980
+                }
+              ]
+            }
+          ],
+          "navigation": {
+            "domContentLoaded": 68.60000000009313,
+            "responseEnd": 25.199999999720603,
+            "transferBytes": 1193
+          },
+          "history": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 893,
+              "elapsedMs": 0.13212499999985994
+            },
+            {
+              "path": "/market.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 892,
+              "elapsedMs": 0.09474999999997635
+            },
+            {
+              "path": "/assets/page-8cad6c85.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 5964,
+              "elapsedMs": 0.06199999999989814
+            },
+            {
+              "path": "/api/orders",
+              "method": "GET",
+              "status": 200,
+              "bytes": 44490,
+              "elapsedMs": 0.2657919999999194
+            },
+            {
+              "path": "/api/orders/OP-00237",
+              "method": "GET",
+              "status": 200,
+              "bytes": 544,
+              "elapsedMs": 0.22066700000004857
+            },
+            {
+              "path": "/api/orders/OP-00239",
+              "method": "GET",
+              "status": 200,
+              "bytes": 583,
+              "elapsedMs": 0.15162499999996726
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "buildId": "151d01bae53d5877c381697e5ba21518ea26759500e3e56ade735c935ec1a513",
+          "variant": "single",
+          "scenario": "desk-culture-only",
+          "sample": 1,
+          "browserVersion": "141.0.7390.37",
+          "durations": {
+            "startup": 131.20000000018626,
+            "filter-culture": 0.599999999627471,
+            "detail-culture": 27.700000000186265
+          },
+          "resources": [
+            {
+              "name": "market.css",
+              "kind": "style",
+              "phase": "startup",
+              "startMs": 26.700000000186265,
+              "durationMs": 27.199999999720603,
+              "transferBytes": 1192,
+              "encodedBytes": 892,
+              "decodedBytes": 2085,
+              "cached": false
+            },
+            {
+              "name": "assets/page-8cad6c85.js",
+              "kind": "script",
+              "phase": "startup",
+              "startMs": 26.700000000186265,
+              "durationMs": 33,
+              "transferBytes": 6264,
+              "encodedBytes": 5964,
+              "decodedBytes": 20368,
+              "cached": false,
+              "role": "initial"
+            },
+            {
+              "name": "api/orders",
+              "kind": "data",
+              "phase": "startup",
+              "startMs": 70.60000000009313,
+              "durationMs": 58.60000000009313,
+              "transferBytes": 44790,
+              "encodedBytes": 44490,
+              "decodedBytes": 44490,
+              "cached": false
+            },
+            {
+              "name": "favicon.ico",
+              "kind": "other",
+              "phase": "startup",
+              "startMs": 82.39999999990687,
+              "durationMs": 0.40000000037252903,
+              "transferBytes": 0,
+              "encodedBytes": 0,
+              "decodedBytes": 0,
+              "cached": false
+            },
+            {
+              "name": "api/orders/OP-00237",
+              "kind": "data",
+              "phase": "detail-culture",
+              "startMs": 234.70000000018626,
+              "durationMs": 26.799999999813735,
+              "transferBytes": 844,
+              "encodedBytes": 544,
+              "decodedBytes": 544,
+              "cached": false
+            }
+          ],
+          "grouped": {
+            "startup": {
+              "requests": 4,
+              "scriptDecodedBytes": 20368,
+              "scriptTransferBytes": 6264,
+              "transferBytes": 52246,
+              "dataTransferBytes": 44790,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/page-8cad6c85.js"
+              ]
+            },
+            "filter-culture": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "detail-culture": {
+              "requests": 1,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 844,
+              "dataTransferBytes": 844,
+              "cacheHits": 0,
+              "scripts": []
+            }
+          },
+          "transferPlan": {
+            "startupScriptTransferBytes": 6264,
+            "startupScriptEncodedBytes": 5964,
+            "sharedTransferBytes": 0,
+            "sectorTransferBytes": {
+              "culture": 0,
+              "industry": 0
+            },
+            "firstDetailTransferBytes": 0,
+            "crossIndustryIncrementBytes": 0,
+            "sectorsVisited": [
+              "culture"
+            ]
+          },
+          "longTasks": {
+            "startup": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter-culture": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "detail-culture": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            }
+          },
+          "observed": {
+            "initial": {
+              "count": 218,
+              "ids": [
+                "OP-00240",
+                "OP-00239",
+                "OP-00238",
+                "OP-00237",
+                "OP-00236",
+                "OP-00235",
+                "OP-00234",
+                "OP-00233",
+                "OP-00231",
+                "OP-00230",
+                "OP-00229",
+                "OP-00228",
+                "OP-00227",
+                "OP-00226",
+                "OP-00225",
+                "OP-00224",
+                "OP-00223",
+                "OP-00222",
+                "OP-00220",
+                "OP-00219",
+                "OP-00218",
+                "OP-00217",
+                "OP-00216",
+                "OP-00215",
+                "OP-00214",
+                "OP-00213",
+                "OP-00212",
+                "OP-00211",
+                "OP-00209",
+                "OP-00208"
+              ]
+            },
+            "steps": {
+              "filter-culture": {
+                "count": 54,
+                "ids": [
+                  "OP-00237",
+                  "OP-00233",
+                  "OP-00229",
+                  "OP-00225",
+                  "OP-00217",
+                  "OP-00213",
+                  "OP-00209",
+                  "OP-00205",
+                  "OP-00201",
+                  "OP-00197",
+                  "OP-00193",
+                  "OP-00189",
+                  "OP-00185",
+                  "OP-00181",
+                  "OP-00173",
+                  "OP-00169",
+                  "OP-00165",
+                  "OP-00161",
+                  "OP-00157",
+                  "OP-00153",
+                  "OP-00149",
+                  "OP-00145",
+                  "OP-00141",
+                  "OP-00137",
+                  "OP-00129",
+                  "OP-00125",
+                  "OP-00121",
+                  "OP-00117",
+                  "OP-00113",
+                  "OP-00109"
+                ]
+              },
+              "detail-culture": {
+                "id": "OP-00237",
+                "sector": "culture",
+                "orderSector": "culture",
+                "sectorRows": 2,
+                "selected": null
+              }
+            }
+          },
+          "coverage": [
+            {
+              "phase": "startup",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 7921,
+                  "newlyUsed": 7921
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 7921
+                }
+              ]
+            },
+            {
+              "phase": "filter-culture",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 8736,
+                  "newlyUsed": 815
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 8736
+                }
+              ]
+            },
+            {
+              "phase": "detail-culture",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 13275,
+                  "newlyUsed": 4539
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 13275
+                }
+              ]
+            }
+          ],
+          "navigation": {
+            "domContentLoaded": 70.70000000018626,
+            "responseEnd": 25,
+            "transferBytes": 1193
+          },
+          "history": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 893,
+              "elapsedMs": 0.14370800000006057
+            },
+            {
+              "path": "/market.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 892,
+              "elapsedMs": 0.10012499999993452
+            },
+            {
+              "path": "/assets/page-8cad6c85.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 5964,
+              "elapsedMs": 0.1463330000001406
+            },
+            {
+              "path": "/api/orders",
+              "method": "GET",
+              "status": 200,
+              "bytes": 44490,
+              "elapsedMs": 0.2916250000002947
+            },
+            {
+              "path": "/api/orders/OP-00237",
+              "method": "GET",
+              "status": 200,
+              "bytes": 544,
+              "elapsedMs": 0.12454200000001947
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "buildId": "151d01bae53d5877c381697e5ba21518ea26759500e3e56ade735c935ec1a513",
+          "variant": "single",
+          "scenario": "desk-industry-only",
+          "sample": 1,
+          "browserVersion": "141.0.7390.37",
+          "durations": {
+            "startup": 130.39999999990687,
+            "filter-industry": 0.6999999997206032,
+            "detail-industry": 27.899999999906868
+          },
+          "resources": [
+            {
+              "name": "market.css",
+              "kind": "style",
+              "phase": "startup",
+              "startMs": 26.200000000186265,
+              "durationMs": 26.699999999720603,
+              "transferBytes": 1192,
+              "encodedBytes": 892,
+              "decodedBytes": 2085,
+              "cached": false
+            },
+            {
+              "name": "assets/page-8cad6c85.js",
+              "kind": "script",
+              "phase": "startup",
+              "startMs": 26.200000000186265,
+              "durationMs": 32.39999999990687,
+              "transferBytes": 6264,
+              "encodedBytes": 5964,
+              "decodedBytes": 20368,
+              "cached": false,
+              "role": "initial"
+            },
+            {
+              "name": "api/orders",
+              "kind": "data",
+              "phase": "startup",
+              "startMs": 68.79999999981374,
+              "durationMs": 59.90000000037253,
+              "transferBytes": 44790,
+              "encodedBytes": 44490,
+              "decodedBytes": 44490,
+              "cached": false
+            },
+            {
+              "name": "favicon.ico",
+              "kind": "other",
+              "phase": "startup",
+              "startMs": 80.20000000018626,
+              "durationMs": 0.5,
+              "transferBytes": 0,
+              "encodedBytes": 0,
+              "decodedBytes": 0,
+              "cached": false
+            },
+            {
+              "name": "api/orders/OP-00239",
+              "kind": "data",
+              "phase": "detail-industry",
+              "startMs": 227.39999999990687,
+              "durationMs": 26.700000000186265,
+              "transferBytes": 883,
+              "encodedBytes": 583,
+              "decodedBytes": 583,
+              "cached": false
+            }
+          ],
+          "grouped": {
+            "startup": {
+              "requests": 4,
+              "scriptDecodedBytes": 20368,
+              "scriptTransferBytes": 6264,
+              "transferBytes": 52246,
+              "dataTransferBytes": 44790,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/page-8cad6c85.js"
+              ]
+            },
+            "filter-industry": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "detail-industry": {
+              "requests": 1,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 883,
+              "dataTransferBytes": 883,
+              "cacheHits": 0,
+              "scripts": []
+            }
+          },
+          "transferPlan": {
+            "startupScriptTransferBytes": 6264,
+            "startupScriptEncodedBytes": 5964,
+            "sharedTransferBytes": 0,
+            "sectorTransferBytes": {
+              "culture": 0,
+              "industry": 0
+            },
+            "firstDetailTransferBytes": 0,
+            "crossIndustryIncrementBytes": 0,
+            "sectorsVisited": [
+              "industry"
+            ]
+          },
+          "longTasks": {
+            "startup": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter-industry": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "detail-industry": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            }
+          },
+          "observed": {
+            "initial": {
+              "count": 218,
+              "ids": [
+                "OP-00240",
+                "OP-00239",
+                "OP-00238",
+                "OP-00237",
+                "OP-00236",
+                "OP-00235",
+                "OP-00234",
+                "OP-00233",
+                "OP-00231",
+                "OP-00230",
+                "OP-00229",
+                "OP-00228",
+                "OP-00227",
+                "OP-00226",
+                "OP-00225",
+                "OP-00224",
+                "OP-00223",
+                "OP-00222",
+                "OP-00220",
+                "OP-00219",
+                "OP-00218",
+                "OP-00217",
+                "OP-00216",
+                "OP-00215",
+                "OP-00214",
+                "OP-00213",
+                "OP-00212",
+                "OP-00211",
+                "OP-00209",
+                "OP-00208"
+              ]
+            },
+            "steps": {
+              "filter-industry": {
+                "count": 55,
+                "ids": [
+                  "OP-00239",
+                  "OP-00235",
+                  "OP-00231",
+                  "OP-00227",
+                  "OP-00223",
+                  "OP-00219",
+                  "OP-00215",
+                  "OP-00211",
+                  "OP-00207",
+                  "OP-00203",
+                  "OP-00195",
+                  "OP-00191",
+                  "OP-00187",
+                  "OP-00183",
+                  "OP-00179",
+                  "OP-00175",
+                  "OP-00171",
+                  "OP-00167",
+                  "OP-00163",
+                  "OP-00159",
+                  "OP-00151",
+                  "OP-00147",
+                  "OP-00143",
+                  "OP-00139",
+                  "OP-00135",
+                  "OP-00131",
+                  "OP-00127",
+                  "OP-00123",
+                  "OP-00119",
+                  "OP-00115"
+                ]
+              },
+              "detail-industry": {
+                "id": "OP-00239",
+                "sector": "industry",
+                "orderSector": "industry",
+                "sectorRows": 2,
+                "selected": null
+              }
+            }
+          },
+          "coverage": [
+            {
+              "phase": "startup",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 7921,
+                  "newlyUsed": 7921
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 7921
+                }
+              ]
+            },
+            {
+              "phase": "filter-industry",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 8736,
+                  "newlyUsed": 815
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 8736
+                }
+              ]
+            },
+            {
+              "phase": "detail-industry",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 13379,
+                  "newlyUsed": 4643
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 13379
+                }
+              ]
+            }
+          ],
+          "navigation": {
+            "domContentLoaded": 68.89999999990687,
+            "responseEnd": 25,
+            "transferBytes": 1193
+          },
+          "history": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 893,
+              "elapsedMs": 0.1012919999998303
+            },
+            {
+              "path": "/market.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 892,
+              "elapsedMs": 0.09991700000000492
+            },
+            {
+              "path": "/assets/page-8cad6c85.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 5964,
+              "elapsedMs": 0.055332999999791355
+            },
+            {
+              "path": "/api/orders",
+              "method": "GET",
+              "status": 200,
+              "bytes": 44490,
+              "elapsedMs": 0.25624999999990905
+            },
+            {
+              "path": "/api/orders/OP-00239",
+              "method": "GET",
+              "status": 200,
+              "bytes": 583,
+              "elapsedMs": 0.15391700000009223
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "buildId": "151d01bae53d5877c381697e5ba21518ea26759500e3e56ade735c935ec1a513",
+          "variant": "single",
+          "scenario": "mobile-filter",
+          "sample": 1,
+          "browserVersion": "141.0.7390.37",
+          "durations": {
+            "startup": 1343.6000000000931,
+            "filter": 2
+          },
+          "resources": [
+            {
+              "name": "market.css",
+              "kind": "style",
+              "phase": "startup",
+              "startMs": 98.10000000009313,
+              "durationMs": 105.10000000009313,
+              "transferBytes": 1192,
+              "encodedBytes": 892,
+              "decodedBytes": 2085,
+              "cached": false
+            },
+            {
+              "name": "assets/page-8cad6c85.js",
+              "kind": "script",
+              "phase": "startup",
+              "startMs": 98.60000000009313,
+              "durationMs": 135,
+              "transferBytes": 6264,
+              "encodedBytes": 5964,
+              "decodedBytes": 20368,
+              "cached": false,
+              "role": "initial"
+            },
+            {
+              "name": "api/orders",
+              "kind": "data",
+              "phase": "startup",
+              "startMs": 248.10000000009313,
+              "durationMs": 1085.5,
+              "transferBytes": 223699,
+              "encodedBytes": 223399,
+              "decodedBytes": 223399,
+              "cached": false
+            },
+            {
+              "name": "favicon.ico",
+              "kind": "other",
+              "phase": "startup",
+              "startMs": 278,
+              "durationMs": 0.40000000037252903,
+              "transferBytes": 0,
+              "encodedBytes": 0,
+              "decodedBytes": 0,
+              "cached": false
+            }
+          ],
+          "grouped": {
+            "startup": {
+              "requests": 4,
+              "scriptDecodedBytes": 20368,
+              "scriptTransferBytes": 6264,
+              "transferBytes": 231155,
+              "dataTransferBytes": 223699,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/page-8cad6c85.js"
+              ]
+            },
+            "filter": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            }
+          },
+          "transferPlan": {
+            "startupScriptTransferBytes": 6264,
+            "startupScriptEncodedBytes": 5964,
+            "sharedTransferBytes": 0,
+            "sectorTransferBytes": {
+              "culture": 0,
+              "industry": 0
+            },
+            "firstDetailTransferBytes": 0,
+            "crossIndustryIncrementBytes": 0,
+            "sectorsVisited": []
+          },
+          "longTasks": {
+            "startup": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            }
+          },
+          "observed": {
+            "initial": {
+              "count": 1090,
+              "ids": [
+                "OP-01199",
+                "OP-01198",
+                "OP-01197",
+                "OP-01196",
+                "OP-01195",
+                "OP-01194",
+                "OP-01193",
+                "OP-01192",
+                "OP-01191",
+                "OP-01190",
+                "OP-01188",
+                "OP-01187",
+                "OP-01186",
+                "OP-01185",
+                "OP-01184",
+                "OP-01183",
+                "OP-01182",
+                "OP-01181",
+                "OP-01180",
+                "OP-01179",
+                "OP-01177",
+                "OP-01176",
+                "OP-01175",
+                "OP-01174",
+                "OP-01173",
+                "OP-01172",
+                "OP-01171",
+                "OP-01170",
+                "OP-01169",
+                "OP-01168"
+              ]
+            },
+            "steps": {
+              "filter": {
+                "count": 273,
+                "ids": [
+                  "OP-01199",
+                  "OP-01195",
+                  "OP-01191",
+                  "OP-01187",
+                  "OP-01183",
+                  "OP-01179",
+                  "OP-01175",
+                  "OP-01171",
+                  "OP-01163",
+                  "OP-01159",
+                  "OP-01155",
+                  "OP-01151",
+                  "OP-01147",
+                  "OP-01143",
+                  "OP-01139",
+                  "OP-01135",
+                  "OP-01131",
+                  "OP-01127",
+                  "OP-01119",
+                  "OP-01115",
+                  "OP-01111",
+                  "OP-01107",
+                  "OP-01103",
+                  "OP-01099",
+                  "OP-01095",
+                  "OP-01091",
+                  "OP-01087",
+                  "OP-01083",
+                  "OP-01075",
+                  "OP-01071"
+                ]
+              }
+            }
+          },
+          "coverage": [
+            {
+              "phase": "startup",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 7921,
+                  "newlyUsed": 7921
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 7921
+                }
+              ]
+            },
+            {
+              "phase": "filter",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 8736,
+                  "newlyUsed": 815
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 8736
+                }
+              ]
+            }
+          ],
+          "navigation": {
+            "domContentLoaded": 248.10000000009313,
+            "responseEnd": 94.60000000009313,
+            "transferBytes": 1193
+          },
+          "history": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 893,
+              "elapsedMs": 0.11512500000026193
+            },
+            {
+              "path": "/market.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 892,
+              "elapsedMs": 0.10033299999940937
+            },
+            {
+              "path": "/assets/page-8cad6c85.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 5964,
+              "elapsedMs": 0.0527910000000702
+            },
+            {
+              "path": "/api/orders",
+              "method": "GET",
+              "status": 200,
+              "bytes": 223399,
+              "elapsedMs": 1.1004999999995562
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "buildId": "151d01bae53d5877c381697e5ba21518ea26759500e3e56ade735c935ec1a513",
+          "variant": "single",
+          "scenario": "mobile-filter",
+          "sample": 2,
+          "browserVersion": "141.0.7390.37",
+          "durations": {
+            "startup": 1351.7000000001863,
+            "filter": 2.1999999997206032
+          },
+          "resources": [
+            {
+              "name": "market.css",
+              "kind": "style",
+              "phase": "startup",
+              "startMs": 99.70000000018626,
+              "durationMs": 102,
+              "transferBytes": 1192,
+              "encodedBytes": 892,
+              "decodedBytes": 2085,
+              "cached": false
+            },
+            {
+              "name": "assets/page-8cad6c85.js",
+              "kind": "script",
+              "phase": "startup",
+              "startMs": 99.89999999990687,
+              "durationMs": 134.70000000018626,
+              "transferBytes": 6264,
+              "encodedBytes": 5964,
+              "decodedBytes": 20368,
+              "cached": false,
+              "role": "initial"
+            },
+            {
+              "name": "api/orders",
+              "kind": "data",
+              "phase": "startup",
+              "startMs": 251.20000000018626,
+              "durationMs": 1090.2999999998137,
+              "transferBytes": 223699,
+              "encodedBytes": 223399,
+              "decodedBytes": 223399,
+              "cached": false
+            },
+            {
+              "name": "favicon.ico",
+              "kind": "other",
+              "phase": "startup",
+              "startMs": 282.10000000009313,
+              "durationMs": 0.2999999998137355,
+              "transferBytes": 0,
+              "encodedBytes": 0,
+              "decodedBytes": 0,
+              "cached": false
+            }
+          ],
+          "grouped": {
+            "startup": {
+              "requests": 4,
+              "scriptDecodedBytes": 20368,
+              "scriptTransferBytes": 6264,
+              "transferBytes": 231155,
+              "dataTransferBytes": 223699,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/page-8cad6c85.js"
+              ]
+            },
+            "filter": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            }
+          },
+          "transferPlan": {
+            "startupScriptTransferBytes": 6264,
+            "startupScriptEncodedBytes": 5964,
+            "sharedTransferBytes": 0,
+            "sectorTransferBytes": {
+              "culture": 0,
+              "industry": 0
+            },
+            "firstDetailTransferBytes": 0,
+            "crossIndustryIncrementBytes": 0,
+            "sectorsVisited": []
+          },
+          "longTasks": {
+            "startup": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            }
+          },
+          "observed": {
+            "initial": {
+              "count": 1090,
+              "ids": [
+                "OP-01199",
+                "OP-01198",
+                "OP-01197",
+                "OP-01196",
+                "OP-01195",
+                "OP-01194",
+                "OP-01193",
+                "OP-01192",
+                "OP-01191",
+                "OP-01190",
+                "OP-01188",
+                "OP-01187",
+                "OP-01186",
+                "OP-01185",
+                "OP-01184",
+                "OP-01183",
+                "OP-01182",
+                "OP-01181",
+                "OP-01180",
+                "OP-01179",
+                "OP-01177",
+                "OP-01176",
+                "OP-01175",
+                "OP-01174",
+                "OP-01173",
+                "OP-01172",
+                "OP-01171",
+                "OP-01170",
+                "OP-01169",
+                "OP-01168"
+              ]
+            },
+            "steps": {
+              "filter": {
+                "count": 273,
+                "ids": [
+                  "OP-01199",
+                  "OP-01195",
+                  "OP-01191",
+                  "OP-01187",
+                  "OP-01183",
+                  "OP-01179",
+                  "OP-01175",
+                  "OP-01171",
+                  "OP-01163",
+                  "OP-01159",
+                  "OP-01155",
+                  "OP-01151",
+                  "OP-01147",
+                  "OP-01143",
+                  "OP-01139",
+                  "OP-01135",
+                  "OP-01131",
+                  "OP-01127",
+                  "OP-01119",
+                  "OP-01115",
+                  "OP-01111",
+                  "OP-01107",
+                  "OP-01103",
+                  "OP-01099",
+                  "OP-01095",
+                  "OP-01091",
+                  "OP-01087",
+                  "OP-01083",
+                  "OP-01075",
+                  "OP-01071"
+                ]
+              }
+            }
+          },
+          "coverage": [
+            {
+              "phase": "startup",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 7921,
+                  "newlyUsed": 7921
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 7921
+                }
+              ]
+            },
+            {
+              "phase": "filter",
+              "scripts": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "cumulativeUsed": 8736,
+                  "newlyUsed": 815
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-8cad6c85.js",
+                  "sourceCodeUnits": 19419,
+                  "used": 8736
+                }
+              ]
+            }
+          ],
+          "navigation": {
+            "domContentLoaded": 251.3000000002794,
+            "responseEnd": 95.70000000018626,
+            "transferBytes": 1193
+          },
+          "history": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 893,
+              "elapsedMs": 0.10279199999968114
+            },
+            {
+              "path": "/market.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 892,
+              "elapsedMs": 0.10058399999979883
+            },
+            {
+              "path": "/assets/page-8cad6c85.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 5964,
+              "elapsedMs": 0.04716699999971752
+            },
+            {
+              "path": "/api/orders",
+              "method": "GET",
+              "status": 200,
+              "bytes": 223399,
+              "elapsedMs": 0.9382500000001528
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "schema": 1,
+        "variant": "split",
+        "entry": "assets/page-d5b51e88.js",
+        "assets": {
+          "assets/culture-6b689b3a.js": {
+            "type": "script",
+            "bytes": 1293,
+            "gzipBytes": 683,
+            "sha256": "1f2587ee162e646394f53f98bf2663035ffa7812b7cd7029fb45c3379c3c1976",
+            "imports": [
+              {
+                "name": "assets/detail-48ab7c15.js",
+                "kind": "import-statement"
+              },
+              {
+                "name": "assets/page-d5b51e88.js",
+                "kind": "import-statement"
+              }
+            ],
+            "modules": [
+              {
+                "source": "src/market/sectors/culture.js",
+                "bytes": 1067
+              }
+            ]
+          },
+          "assets/detail-48ab7c15.js": {
+            "type": "script",
+            "bytes": 3995,
+            "gzipBytes": 1511,
+            "sha256": "cf7c689356274015f8dab4b80915ac106b3af02583c5b56098f08e27536cd263",
+            "imports": [
+              {
+                "name": "assets/page-d5b51e88.js",
+                "kind": "import-statement"
+              }
+            ],
+            "modules": [
+              {
+                "source": "src/market/detail.js",
+                "bytes": 3677
+              }
+            ]
+          },
+          "assets/industry-f550f566.js": {
+            "type": "script",
+            "bytes": 1410,
+            "gzipBytes": 708,
+            "sha256": "396920d0ab7aa5a79ad0a030d7d6c331e85e40be09f3f0158ca47008fe4dbbaf",
+            "imports": [
+              {
+                "name": "assets/detail-48ab7c15.js",
+                "kind": "import-statement"
+              },
+              {
+                "name": "assets/page-d5b51e88.js",
+                "kind": "import-statement"
+              }
+            ],
+            "modules": [
+              {
+                "source": "src/market/sectors/industry.js",
+                "bytes": 1173
+              }
+            ]
+          },
+          "assets/page-d5b51e88.js": {
+            "type": "script",
+            "bytes": 13599,
+            "gzipBytes": 4367,
+            "sha256": "8da44e72f966196c53de86ebc062f77c84a05ef74c7f163e60b3625954c04ff3",
+            "imports": [
+              {
+                "name": "assets/culture-6b689b3a.js",
+                "kind": "dynamic-import"
+              },
+              {
+                "name": "assets/industry-f550f566.js",
+                "kind": "dynamic-import"
+              },
+              {
+                "name": "assets/detail-48ab7c15.js",
+                "kind": "dynamic-import"
+              },
+              {
+                "name": "assets/detail-48ab7c15.js",
+                "kind": "dynamic-import"
+              }
+            ],
+            "modules": [
+              {
+                "source": "src/market/catalog.js",
+                "bytes": 3305
+              },
+              {
+                "source": "src/market/page.js",
+                "bytes": 7517
+              },
+              {
+                "source": "src/market/state.js",
+                "bytes": 2219
+              }
+            ]
+          },
+          "index.html": {
+            "type": "document",
+            "bytes": 1647,
+            "gzipBytes": 894,
+            "sha256": "aeaa46211602f18f7882c204871f7797e57368230797c9606f36ff5b2807677d",
+            "imports": [],
+            "modules": []
+          },
+          "market.css": {
+            "type": "style",
+            "bytes": 2085,
+            "gzipBytes": 892,
+            "sha256": "bc3a14138e946d178424bc322960520db1727a5c2c51ab84b9c6d3daea2e349f",
+            "imports": [],
+            "modules": []
+          }
+        },
+        "chunkPlan": {
+          "initialScripts": [
+            "assets/page-d5b51e88.js"
+          ],
+          "sharedScripts": [
+            "assets/detail-48ab7c15.js"
+          ],
+          "sectorScripts": {
+            "culture": [
+              "assets/culture-6b689b3a.js"
+            ],
+            "industry": [
+              "assets/industry-f550f566.js"
+            ]
+          }
+        },
+        "id": "b53eaf4bb54ba4316de69e43f79d99870b8d2f1d930b7cd7458e10d5e1364a07"
+      },
+      "measurements": [
+        {
+          "schema": 1,
+          "buildId": "b53eaf4bb54ba4316de69e43f79d99870b8d2f1d930b7cd7458e10d5e1364a07",
+          "variant": "split",
+          "scenario": "desk-cross-sector",
+          "sample": 1,
+          "browserVersion": "141.0.7390.37",
+          "durations": {
+            "startup": 134,
+            "filter-culture": 0.6000000000931323,
+            "detail-culture": 58.60000000009313,
+            "filter-industry": 0.5,
+            "detail-industry": 53.700000000186265,
+            "compare": 15
+          },
+          "resources": [
+            {
+              "name": "market.css",
+              "kind": "style",
+              "phase": "startup",
+              "startMs": 27,
+              "durationMs": 30.600000000093132,
+              "transferBytes": 1192,
+              "encodedBytes": 892,
+              "decodedBytes": 2085,
+              "cached": false
+            },
+            {
+              "name": "assets/page-d5b51e88.js",
+              "kind": "script",
+              "phase": "startup",
+              "startMs": 27,
+              "durationMs": 36.1999999997206,
+              "transferBytes": 4667,
+              "encodedBytes": 4367,
+              "decodedBytes": 13599,
+              "cached": false,
+              "role": "initial"
+            },
+            {
+              "name": "api/orders",
+              "kind": "data",
+              "phase": "startup",
+              "startMs": 74.10000000009313,
+              "durationMs": 58.1999999997206,
+              "transferBytes": 44790,
+              "encodedBytes": 44490,
+              "decodedBytes": 44490,
+              "cached": false
+            },
+            {
+              "name": "favicon.ico",
+              "kind": "other",
+              "phase": "startup",
+              "startMs": 86,
+              "durationMs": 0.5,
+              "transferBytes": 0,
+              "encodedBytes": 0,
+              "decodedBytes": 0,
+              "cached": false
+            },
+            {
+              "name": "assets/detail-48ab7c15.js",
+              "kind": "script",
+              "phase": "detail-culture",
+              "startMs": 267.6999999997206,
+              "durationMs": 31.800000000279397,
+              "transferBytes": 1811,
+              "encodedBytes": 1511,
+              "decodedBytes": 3995,
+              "cached": false,
+              "role": "shared"
+            },
+            {
+              "name": "api/orders/OP-00237",
+              "kind": "data",
+              "phase": "detail-culture",
+              "startMs": 267.79999999981374,
+              "durationMs": 31.700000000186265,
+              "transferBytes": 844,
+              "encodedBytes": 544,
+              "decodedBytes": 544,
+              "cached": false
+            },
+            {
+              "name": "assets/culture-6b689b3a.js",
+              "kind": "script",
+              "phase": "detail-culture",
+              "startMs": 300.6999999997206,
+              "durationMs": 24.700000000186265,
+              "transferBytes": 983,
+              "encodedBytes": 683,
+              "decodedBytes": 1293,
+              "cached": false,
+              "role": "sector",
+              "sector": "culture"
+            },
+            {
+              "name": "api/orders/OP-00239",
+              "kind": "data",
+              "phase": "detail-industry",
+              "startMs": 433.10000000009313,
+              "durationMs": 25.5,
+              "transferBytes": 883,
+              "encodedBytes": 583,
+              "decodedBytes": 583,
+              "cached": false
+            },
+            {
+              "name": "assets/industry-f550f566.js",
+              "kind": "script",
+              "phase": "detail-industry",
+              "startMs": 459.39999999990687,
+              "durationMs": 26.399999999906868,
+              "transferBytes": 1008,
+              "encodedBytes": 708,
+              "decodedBytes": 1410,
+              "cached": false,
+              "role": "sector",
+              "sector": "industry"
+            }
+          ],
+          "grouped": {
+            "startup": {
+              "requests": 4,
+              "scriptDecodedBytes": 13599,
+              "scriptTransferBytes": 4667,
+              "transferBytes": 50649,
+              "dataTransferBytes": 44790,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/page-d5b51e88.js"
+              ]
+            },
+            "filter-culture": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "detail-culture": {
+              "requests": 3,
+              "scriptDecodedBytes": 5288,
+              "scriptTransferBytes": 2794,
+              "transferBytes": 3638,
+              "dataTransferBytes": 844,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/detail-48ab7c15.js",
+                "assets/culture-6b689b3a.js"
+              ]
+            },
+            "filter-industry": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "detail-industry": {
+              "requests": 2,
+              "scriptDecodedBytes": 1410,
+              "scriptTransferBytes": 1008,
+              "transferBytes": 1891,
+              "dataTransferBytes": 883,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/industry-f550f566.js"
+              ]
+            },
+            "compare": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            }
+          },
+          "transferPlan": {
+            "startupScriptTransferBytes": 4667,
+            "startupScriptEncodedBytes": 4367,
+            "sharedTransferBytes": 1811,
+            "sectorTransferBytes": {
+              "culture": 983,
+              "industry": 1008
+            },
+            "firstDetailTransferBytes": 2794,
+            "crossIndustryIncrementBytes": 1008,
+            "sectorsVisited": [
+              "culture",
+              "industry"
+            ]
+          },
+          "longTasks": {
+            "startup": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter-culture": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "detail-culture": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter-industry": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "detail-industry": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "compare": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            }
+          },
+          "observed": {
+            "initial": {
+              "count": 218,
+              "ids": [
+                "OP-00240",
+                "OP-00239",
+                "OP-00238",
+                "OP-00237",
+                "OP-00236",
+                "OP-00235",
+                "OP-00234",
+                "OP-00233",
+                "OP-00231",
+                "OP-00230",
+                "OP-00229",
+                "OP-00228",
+                "OP-00227",
+                "OP-00226",
+                "OP-00225",
+                "OP-00224",
+                "OP-00223",
+                "OP-00222",
+                "OP-00220",
+                "OP-00219",
+                "OP-00218",
+                "OP-00217",
+                "OP-00216",
+                "OP-00215",
+                "OP-00214",
+                "OP-00213",
+                "OP-00212",
+                "OP-00211",
+                "OP-00209",
+                "OP-00208"
+              ]
+            },
+            "steps": {
+              "filter-culture": {
+                "count": 54,
+                "ids": [
+                  "OP-00237",
+                  "OP-00233",
+                  "OP-00229",
+                  "OP-00225",
+                  "OP-00217",
+                  "OP-00213",
+                  "OP-00209",
+                  "OP-00205",
+                  "OP-00201",
+                  "OP-00197",
+                  "OP-00193",
+                  "OP-00189",
+                  "OP-00185",
+                  "OP-00181",
+                  "OP-00173",
+                  "OP-00169",
+                  "OP-00165",
+                  "OP-00161",
+                  "OP-00157",
+                  "OP-00153",
+                  "OP-00149",
+                  "OP-00145",
+                  "OP-00141",
+                  "OP-00137",
+                  "OP-00129",
+                  "OP-00125",
+                  "OP-00121",
+                  "OP-00117",
+                  "OP-00113",
+                  "OP-00109"
+                ]
+              },
+              "detail-culture": {
+                "id": "OP-00237",
+                "sector": "culture",
+                "orderSector": "culture",
+                "sectorRows": 2,
+                "selected": "OP-00237"
+              },
+              "filter-industry": {
+                "count": 55,
+                "ids": [
+                  "OP-00239",
+                  "OP-00235",
+                  "OP-00231",
+                  "OP-00227",
+                  "OP-00223",
+                  "OP-00219",
+                  "OP-00215",
+                  "OP-00211",
+                  "OP-00207",
+                  "OP-00203",
+                  "OP-00195",
+                  "OP-00191",
+                  "OP-00187",
+                  "OP-00183",
+                  "OP-00179",
+                  "OP-00175",
+                  "OP-00171",
+                  "OP-00167",
+                  "OP-00163",
+                  "OP-00159",
+                  "OP-00151",
+                  "OP-00147",
+                  "OP-00143",
+                  "OP-00139",
+                  "OP-00135",
+                  "OP-00131",
+                  "OP-00127",
+                  "OP-00123",
+                  "OP-00119",
+                  "OP-00115"
+                ]
+              },
+              "detail-industry": {
+                "id": "OP-00239",
+                "sector": "industry",
+                "orderSector": "industry",
+                "sectorRows": 2,
+                "selected": "OP-00239"
+              },
+              "compare": {
+                "comparisonIds": [
+                  "OP-00237",
+                  "OP-00239"
+                ]
+              }
+            },
+            "comparisonIds": [
+              "OP-00237",
+              "OP-00239"
+            ]
+          },
+          "coverage": [
+            {
+              "phase": "startup",
+              "scripts": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 7459,
+                  "newlyUsed": 7459
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 7459
+                }
+              ]
+            },
+            {
+              "phase": "filter-culture",
+              "scripts": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 8274,
+                  "newlyUsed": 815
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 8274
+                }
+              ]
+            },
+            {
+              "phase": "detail-culture",
+              "scripts": [
+                {
+                  "name": "assets/culture-6b689b3a.js",
+                  "sourceCodeUnits": 1187,
+                  "cumulativeUsed": 1093,
+                  "newlyUsed": 1093
+                },
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "cumulativeUsed": 2046,
+                  "newlyUsed": 2046
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 10321,
+                  "newlyUsed": 2047
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/culture-6b689b3a.js",
+                  "sourceCodeUnits": 1187,
+                  "used": 1093
+                },
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "used": 2046
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 10321
+                }
+              ]
+            },
+            {
+              "phase": "filter-industry",
+              "scripts": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 10321,
+                  "newlyUsed": 0
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/culture-6b689b3a.js",
+                  "sourceCodeUnits": 1187,
+                  "used": 1093
+                },
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "used": 2046
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 10321
+                }
+              ]
+            },
+            {
+              "phase": "detail-industry",
+              "scripts": [
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "cumulativeUsed": 2046,
+                  "newlyUsed": 0
+                },
+                {
+                  "name": "assets/industry-f550f566.js",
+                  "sourceCodeUnits": 1294,
+                  "cumulativeUsed": 1199,
+                  "newlyUsed": 1199
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 10416,
+                  "newlyUsed": 95
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/culture-6b689b3a.js",
+                  "sourceCodeUnits": 1187,
+                  "used": 1093
+                },
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "used": 2046
+                },
+                {
+                  "name": "assets/industry-f550f566.js",
+                  "sourceCodeUnits": 1294,
+                  "used": 1199
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 10416
+                }
+              ]
+            },
+            {
+              "phase": "compare",
+              "scripts": [
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "cumulativeUsed": 3612,
+                  "newlyUsed": 1566
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 11005,
+                  "newlyUsed": 589
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/culture-6b689b3a.js",
+                  "sourceCodeUnits": 1187,
+                  "used": 1093
+                },
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "used": 3612
+                },
+                {
+                  "name": "assets/industry-f550f566.js",
+                  "sourceCodeUnits": 1294,
+                  "used": 1199
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 11005
+                }
+              ]
+            }
+          ],
+          "navigation": {
+            "domContentLoaded": 74.1999999997206,
+            "responseEnd": 25.299999999813735,
+            "transferBytes": 1194
+          },
+          "history": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 894,
+              "elapsedMs": 0.2044589999999289
+            },
+            {
+              "path": "/market.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 892,
+              "elapsedMs": 0.19362499999999727
+            },
+            {
+              "path": "/assets/page-d5b51e88.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 4367,
+              "elapsedMs": 0.37162499999999454
+            },
+            {
+              "path": "/api/orders",
+              "method": "GET",
+              "status": 200,
+              "bytes": 44490,
+              "elapsedMs": 0.29674999999997453
+            },
+            {
+              "path": "/assets/detail-48ab7c15.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 1511,
+              "elapsedMs": 0.22566699999993034
+            },
+            {
+              "path": "/api/orders/OP-00237",
+              "method": "GET",
+              "status": 200,
+              "bytes": 544,
+              "elapsedMs": 0.09666700000002493
+            },
+            {
+              "path": "/assets/culture-6b689b3a.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 683,
+              "elapsedMs": 0.1203330000000733
+            },
+            {
+              "path": "/api/orders/OP-00239",
+              "method": "GET",
+              "status": 200,
+              "bytes": 583,
+              "elapsedMs": 0.1486250000000382
+            },
+            {
+              "path": "/assets/industry-f550f566.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 708,
+              "elapsedMs": 0.202541999999994
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "buildId": "b53eaf4bb54ba4316de69e43f79d99870b8d2f1d930b7cd7458e10d5e1364a07",
+          "variant": "split",
+          "scenario": "desk-cross-sector",
+          "sample": 2,
+          "browserVersion": "141.0.7390.37",
+          "durations": {
+            "startup": 132.60000000009313,
+            "filter-culture": 0.7000000001862645,
+            "detail-culture": 55.700000000186265,
+            "filter-industry": 0.5,
+            "detail-industry": 54.5,
+            "compare": 13.599999999627471
+          },
+          "resources": [
+            {
+              "name": "market.css",
+              "kind": "style",
+              "phase": "startup",
+              "startMs": 25.700000000186265,
+              "durationMs": 29.100000000093132,
+              "transferBytes": 1192,
+              "encodedBytes": 892,
+              "decodedBytes": 2085,
+              "cached": false
+            },
+            {
+              "name": "assets/page-d5b51e88.js",
+              "kind": "script",
+              "phase": "startup",
+              "startMs": 25.800000000279397,
+              "durationMs": 33.299999999813735,
+              "transferBytes": 4667,
+              "encodedBytes": 4367,
+              "decodedBytes": 13599,
+              "cached": false,
+              "role": "initial"
+            },
+            {
+              "name": "api/orders",
+              "kind": "data",
+              "phase": "startup",
+              "startMs": 70.40000000037253,
+              "durationMs": 60.59999999962747,
+              "transferBytes": 44790,
+              "encodedBytes": 44490,
+              "decodedBytes": 44490,
+              "cached": false
+            },
+            {
+              "name": "favicon.ico",
+              "kind": "other",
+              "phase": "startup",
+              "startMs": 82.10000000009313,
+              "durationMs": 0.5,
+              "transferBytes": 0,
+              "encodedBytes": 0,
+              "decodedBytes": 0,
+              "cached": false
+            },
+            {
+              "name": "assets/detail-48ab7c15.js",
+              "kind": "script",
+              "phase": "detail-culture",
+              "startMs": 259.60000000009313,
+              "durationMs": 29.800000000279397,
+              "transferBytes": 1811,
+              "encodedBytes": 1511,
+              "decodedBytes": 3995,
+              "cached": false,
+              "role": "shared"
+            },
+            {
+              "name": "api/orders/OP-00237",
+              "kind": "data",
+              "phase": "detail-culture",
+              "startMs": 259.70000000018626,
+              "durationMs": 26.600000000093132,
+              "transferBytes": 844,
+              "encodedBytes": 544,
+              "decodedBytes": 544,
+              "cached": false
+            },
+            {
+              "name": "assets/culture-6b689b3a.js",
+              "kind": "script",
+              "phase": "detail-culture",
+              "startMs": 290.5,
+              "durationMs": 23.800000000279397,
+              "transferBytes": 983,
+              "encodedBytes": 683,
+              "decodedBytes": 1293,
+              "cached": false,
+              "role": "sector",
+              "sector": "culture"
+            },
+            {
+              "name": "api/orders/OP-00239",
+              "kind": "data",
+              "phase": "detail-industry",
+              "startMs": 426.3000000002794,
+              "durationMs": 27.799999999813735,
+              "transferBytes": 883,
+              "encodedBytes": 583,
+              "decodedBytes": 583,
+              "cached": false
+            },
+            {
+              "name": "assets/industry-f550f566.js",
+              "kind": "script",
+              "phase": "detail-industry",
+              "startMs": 454.8000000002794,
+              "durationMs": 24.799999999813735,
+              "transferBytes": 1008,
+              "encodedBytes": 708,
+              "decodedBytes": 1410,
+              "cached": false,
+              "role": "sector",
+              "sector": "industry"
+            }
+          ],
+          "grouped": {
+            "startup": {
+              "requests": 4,
+              "scriptDecodedBytes": 13599,
+              "scriptTransferBytes": 4667,
+              "transferBytes": 50649,
+              "dataTransferBytes": 44790,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/page-d5b51e88.js"
+              ]
+            },
+            "filter-culture": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "detail-culture": {
+              "requests": 3,
+              "scriptDecodedBytes": 5288,
+              "scriptTransferBytes": 2794,
+              "transferBytes": 3638,
+              "dataTransferBytes": 844,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/detail-48ab7c15.js",
+                "assets/culture-6b689b3a.js"
+              ]
+            },
+            "filter-industry": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "detail-industry": {
+              "requests": 2,
+              "scriptDecodedBytes": 1410,
+              "scriptTransferBytes": 1008,
+              "transferBytes": 1891,
+              "dataTransferBytes": 883,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/industry-f550f566.js"
+              ]
+            },
+            "compare": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            }
+          },
+          "transferPlan": {
+            "startupScriptTransferBytes": 4667,
+            "startupScriptEncodedBytes": 4367,
+            "sharedTransferBytes": 1811,
+            "sectorTransferBytes": {
+              "culture": 983,
+              "industry": 1008
+            },
+            "firstDetailTransferBytes": 2794,
+            "crossIndustryIncrementBytes": 1008,
+            "sectorsVisited": [
+              "culture",
+              "industry"
+            ]
+          },
+          "longTasks": {
+            "startup": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter-culture": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "detail-culture": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter-industry": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "detail-industry": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "compare": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            }
+          },
+          "observed": {
+            "initial": {
+              "count": 218,
+              "ids": [
+                "OP-00240",
+                "OP-00239",
+                "OP-00238",
+                "OP-00237",
+                "OP-00236",
+                "OP-00235",
+                "OP-00234",
+                "OP-00233",
+                "OP-00231",
+                "OP-00230",
+                "OP-00229",
+                "OP-00228",
+                "OP-00227",
+                "OP-00226",
+                "OP-00225",
+                "OP-00224",
+                "OP-00223",
+                "OP-00222",
+                "OP-00220",
+                "OP-00219",
+                "OP-00218",
+                "OP-00217",
+                "OP-00216",
+                "OP-00215",
+                "OP-00214",
+                "OP-00213",
+                "OP-00212",
+                "OP-00211",
+                "OP-00209",
+                "OP-00208"
+              ]
+            },
+            "steps": {
+              "filter-culture": {
+                "count": 54,
+                "ids": [
+                  "OP-00237",
+                  "OP-00233",
+                  "OP-00229",
+                  "OP-00225",
+                  "OP-00217",
+                  "OP-00213",
+                  "OP-00209",
+                  "OP-00205",
+                  "OP-00201",
+                  "OP-00197",
+                  "OP-00193",
+                  "OP-00189",
+                  "OP-00185",
+                  "OP-00181",
+                  "OP-00173",
+                  "OP-00169",
+                  "OP-00165",
+                  "OP-00161",
+                  "OP-00157",
+                  "OP-00153",
+                  "OP-00149",
+                  "OP-00145",
+                  "OP-00141",
+                  "OP-00137",
+                  "OP-00129",
+                  "OP-00125",
+                  "OP-00121",
+                  "OP-00117",
+                  "OP-00113",
+                  "OP-00109"
+                ]
+              },
+              "detail-culture": {
+                "id": "OP-00237",
+                "sector": "culture",
+                "orderSector": "culture",
+                "sectorRows": 2,
+                "selected": "OP-00237"
+              },
+              "filter-industry": {
+                "count": 55,
+                "ids": [
+                  "OP-00239",
+                  "OP-00235",
+                  "OP-00231",
+                  "OP-00227",
+                  "OP-00223",
+                  "OP-00219",
+                  "OP-00215",
+                  "OP-00211",
+                  "OP-00207",
+                  "OP-00203",
+                  "OP-00195",
+                  "OP-00191",
+                  "OP-00187",
+                  "OP-00183",
+                  "OP-00179",
+                  "OP-00175",
+                  "OP-00171",
+                  "OP-00167",
+                  "OP-00163",
+                  "OP-00159",
+                  "OP-00151",
+                  "OP-00147",
+                  "OP-00143",
+                  "OP-00139",
+                  "OP-00135",
+                  "OP-00131",
+                  "OP-00127",
+                  "OP-00123",
+                  "OP-00119",
+                  "OP-00115"
+                ]
+              },
+              "detail-industry": {
+                "id": "OP-00239",
+                "sector": "industry",
+                "orderSector": "industry",
+                "sectorRows": 2,
+                "selected": "OP-00239"
+              },
+              "compare": {
+                "comparisonIds": [
+                  "OP-00237",
+                  "OP-00239"
+                ]
+              }
+            },
+            "comparisonIds": [
+              "OP-00237",
+              "OP-00239"
+            ]
+          },
+          "coverage": [
+            {
+              "phase": "startup",
+              "scripts": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 7459,
+                  "newlyUsed": 7459
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 7459
+                }
+              ]
+            },
+            {
+              "phase": "filter-culture",
+              "scripts": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 8274,
+                  "newlyUsed": 815
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 8274
+                }
+              ]
+            },
+            {
+              "phase": "detail-culture",
+              "scripts": [
+                {
+                  "name": "assets/culture-6b689b3a.js",
+                  "sourceCodeUnits": 1187,
+                  "cumulativeUsed": 1093,
+                  "newlyUsed": 1093
+                },
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "cumulativeUsed": 2046,
+                  "newlyUsed": 2046
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 10321,
+                  "newlyUsed": 2047
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/culture-6b689b3a.js",
+                  "sourceCodeUnits": 1187,
+                  "used": 1093
+                },
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "used": 2046
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 10321
+                }
+              ]
+            },
+            {
+              "phase": "filter-industry",
+              "scripts": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 10321,
+                  "newlyUsed": 0
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/culture-6b689b3a.js",
+                  "sourceCodeUnits": 1187,
+                  "used": 1093
+                },
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "used": 2046
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 10321
+                }
+              ]
+            },
+            {
+              "phase": "detail-industry",
+              "scripts": [
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "cumulativeUsed": 2046,
+                  "newlyUsed": 0
+                },
+                {
+                  "name": "assets/industry-f550f566.js",
+                  "sourceCodeUnits": 1294,
+                  "cumulativeUsed": 1199,
+                  "newlyUsed": 1199
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 10416,
+                  "newlyUsed": 95
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/culture-6b689b3a.js",
+                  "sourceCodeUnits": 1187,
+                  "used": 1093
+                },
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "used": 2046
+                },
+                {
+                  "name": "assets/industry-f550f566.js",
+                  "sourceCodeUnits": 1294,
+                  "used": 1199
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 10416
+                }
+              ]
+            },
+            {
+              "phase": "compare",
+              "scripts": [
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "cumulativeUsed": 3612,
+                  "newlyUsed": 1566
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 11005,
+                  "newlyUsed": 589
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/culture-6b689b3a.js",
+                  "sourceCodeUnits": 1187,
+                  "used": 1093
+                },
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "used": 3612
+                },
+                {
+                  "name": "assets/industry-f550f566.js",
+                  "sourceCodeUnits": 1294,
+                  "used": 1199
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 11005
+                }
+              ]
+            }
+          ],
+          "navigation": {
+            "domContentLoaded": 70.60000000009313,
+            "responseEnd": 24.5,
+            "transferBytes": 1194
+          },
+          "history": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 894,
+              "elapsedMs": 0.10608400000000984
+            },
+            {
+              "path": "/market.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 892,
+              "elapsedMs": 0.09866599999986647
+            },
+            {
+              "path": "/assets/page-d5b51e88.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 4367,
+              "elapsedMs": 0.055957999999918684
+            },
+            {
+              "path": "/api/orders",
+              "method": "GET",
+              "status": 200,
+              "bytes": 44490,
+              "elapsedMs": 0.27654100000017934
+            },
+            {
+              "path": "/assets/detail-48ab7c15.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 1511,
+              "elapsedMs": 0.12791699999979755
+            },
+            {
+              "path": "/api/orders/OP-00237",
+              "method": "GET",
+              "status": 200,
+              "bytes": 544,
+              "elapsedMs": 0.09508400000004258
+            },
+            {
+              "path": "/assets/culture-6b689b3a.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 683,
+              "elapsedMs": 0.11904100000037943
+            },
+            {
+              "path": "/api/orders/OP-00239",
+              "method": "GET",
+              "status": 200,
+              "bytes": 583,
+              "elapsedMs": 0.16683300000022427
+            },
+            {
+              "path": "/assets/industry-f550f566.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 708,
+              "elapsedMs": 0.1384170000001177
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "buildId": "b53eaf4bb54ba4316de69e43f79d99870b8d2f1d930b7cd7458e10d5e1364a07",
+          "variant": "split",
+          "scenario": "desk-culture-only",
+          "sample": 1,
+          "browserVersion": "141.0.7390.37",
+          "durations": {
+            "startup": 133.29999999981374,
+            "filter-culture": 0.5,
+            "detail-culture": 52.5
+          },
+          "resources": [
+            {
+              "name": "market.css",
+              "kind": "style",
+              "phase": "startup",
+              "startMs": 26,
+              "durationMs": 27.600000000093132,
+              "transferBytes": 1192,
+              "encodedBytes": 892,
+              "decodedBytes": 2085,
+              "cached": false
+            },
+            {
+              "name": "assets/page-d5b51e88.js",
+              "kind": "script",
+              "phase": "startup",
+              "startMs": 26.100000000093132,
+              "durationMs": 31.899999999906868,
+              "transferBytes": 4667,
+              "encodedBytes": 4367,
+              "decodedBytes": 13599,
+              "cached": false,
+              "role": "initial"
+            },
+            {
+              "name": "api/orders",
+              "kind": "data",
+              "phase": "startup",
+              "startMs": 69.89999999990687,
+              "durationMs": 61.700000000186265,
+              "transferBytes": 44790,
+              "encodedBytes": 44490,
+              "decodedBytes": 44490,
+              "cached": false
+            },
+            {
+              "name": "favicon.ico",
+              "kind": "other",
+              "phase": "startup",
+              "startMs": 81.39999999990687,
+              "durationMs": 0.5,
+              "transferBytes": 0,
+              "encodedBytes": 0,
+              "decodedBytes": 0,
+              "cached": false
+            },
+            {
+              "name": "assets/detail-48ab7c15.js",
+              "kind": "script",
+              "phase": "detail-culture",
+              "startMs": 229.39999999990687,
+              "durationMs": 26.200000000186265,
+              "transferBytes": 1811,
+              "encodedBytes": 1511,
+              "decodedBytes": 3995,
+              "cached": false,
+              "role": "shared"
+            },
+            {
+              "name": "api/orders/OP-00237",
+              "kind": "data",
+              "phase": "detail-culture",
+              "startMs": 229.5,
+              "durationMs": 24.5,
+              "transferBytes": 844,
+              "encodedBytes": 544,
+              "decodedBytes": 544,
+              "cached": false
+            },
+            {
+              "name": "assets/culture-6b689b3a.js",
+              "kind": "script",
+              "phase": "detail-culture",
+              "startMs": 256.5,
+              "durationMs": 24.5,
+              "transferBytes": 983,
+              "encodedBytes": 683,
+              "decodedBytes": 1293,
+              "cached": false,
+              "role": "sector",
+              "sector": "culture"
+            }
+          ],
+          "grouped": {
+            "startup": {
+              "requests": 4,
+              "scriptDecodedBytes": 13599,
+              "scriptTransferBytes": 4667,
+              "transferBytes": 50649,
+              "dataTransferBytes": 44790,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/page-d5b51e88.js"
+              ]
+            },
+            "filter-culture": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "detail-culture": {
+              "requests": 3,
+              "scriptDecodedBytes": 5288,
+              "scriptTransferBytes": 2794,
+              "transferBytes": 3638,
+              "dataTransferBytes": 844,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/detail-48ab7c15.js",
+                "assets/culture-6b689b3a.js"
+              ]
+            }
+          },
+          "transferPlan": {
+            "startupScriptTransferBytes": 4667,
+            "startupScriptEncodedBytes": 4367,
+            "sharedTransferBytes": 1811,
+            "sectorTransferBytes": {
+              "culture": 983,
+              "industry": 0
+            },
+            "firstDetailTransferBytes": 2794,
+            "crossIndustryIncrementBytes": 0,
+            "sectorsVisited": [
+              "culture"
+            ]
+          },
+          "longTasks": {
+            "startup": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter-culture": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "detail-culture": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            }
+          },
+          "observed": {
+            "initial": {
+              "count": 218,
+              "ids": [
+                "OP-00240",
+                "OP-00239",
+                "OP-00238",
+                "OP-00237",
+                "OP-00236",
+                "OP-00235",
+                "OP-00234",
+                "OP-00233",
+                "OP-00231",
+                "OP-00230",
+                "OP-00229",
+                "OP-00228",
+                "OP-00227",
+                "OP-00226",
+                "OP-00225",
+                "OP-00224",
+                "OP-00223",
+                "OP-00222",
+                "OP-00220",
+                "OP-00219",
+                "OP-00218",
+                "OP-00217",
+                "OP-00216",
+                "OP-00215",
+                "OP-00214",
+                "OP-00213",
+                "OP-00212",
+                "OP-00211",
+                "OP-00209",
+                "OP-00208"
+              ]
+            },
+            "steps": {
+              "filter-culture": {
+                "count": 54,
+                "ids": [
+                  "OP-00237",
+                  "OP-00233",
+                  "OP-00229",
+                  "OP-00225",
+                  "OP-00217",
+                  "OP-00213",
+                  "OP-00209",
+                  "OP-00205",
+                  "OP-00201",
+                  "OP-00197",
+                  "OP-00193",
+                  "OP-00189",
+                  "OP-00185",
+                  "OP-00181",
+                  "OP-00173",
+                  "OP-00169",
+                  "OP-00165",
+                  "OP-00161",
+                  "OP-00157",
+                  "OP-00153",
+                  "OP-00149",
+                  "OP-00145",
+                  "OP-00141",
+                  "OP-00137",
+                  "OP-00129",
+                  "OP-00125",
+                  "OP-00121",
+                  "OP-00117",
+                  "OP-00113",
+                  "OP-00109"
+                ]
+              },
+              "detail-culture": {
+                "id": "OP-00237",
+                "sector": "culture",
+                "orderSector": "culture",
+                "sectorRows": 2,
+                "selected": null
+              }
+            }
+          },
+          "coverage": [
+            {
+              "phase": "startup",
+              "scripts": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 7459,
+                  "newlyUsed": 7459
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 7459
+                }
+              ]
+            },
+            {
+              "phase": "filter-culture",
+              "scripts": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 8274,
+                  "newlyUsed": 815
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 8274
+                }
+              ]
+            },
+            {
+              "phase": "detail-culture",
+              "scripts": [
+                {
+                  "name": "assets/culture-6b689b3a.js",
+                  "sourceCodeUnits": 1187,
+                  "cumulativeUsed": 1093,
+                  "newlyUsed": 1093
+                },
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "cumulativeUsed": 2046,
+                  "newlyUsed": 2046
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 9950,
+                  "newlyUsed": 1676
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/culture-6b689b3a.js",
+                  "sourceCodeUnits": 1187,
+                  "used": 1093
+                },
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "used": 2046
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 9950
+                }
+              ]
+            }
+          ],
+          "navigation": {
+            "domContentLoaded": 70,
+            "responseEnd": 24.899999999906868,
+            "transferBytes": 1194
+          },
+          "history": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 894,
+              "elapsedMs": 0.10233300000027157
+            },
+            {
+              "path": "/market.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 892,
+              "elapsedMs": 0.09587499999997817
+            },
+            {
+              "path": "/assets/page-d5b51e88.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 4367,
+              "elapsedMs": 0.05774999999994179
+            },
+            {
+              "path": "/api/orders",
+              "method": "GET",
+              "status": 200,
+              "bytes": 44490,
+              "elapsedMs": 0.25008299999990413
+            },
+            {
+              "path": "/assets/detail-48ab7c15.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 1511,
+              "elapsedMs": 0.11120900000014444
+            },
+            {
+              "path": "/api/orders/OP-00237",
+              "method": "GET",
+              "status": 200,
+              "bytes": 544,
+              "elapsedMs": 0.08512500000006185
+            },
+            {
+              "path": "/assets/culture-6b689b3a.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 683,
+              "elapsedMs": 0.1084579999997004
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "buildId": "b53eaf4bb54ba4316de69e43f79d99870b8d2f1d930b7cd7458e10d5e1364a07",
+          "variant": "split",
+          "scenario": "desk-industry-only",
+          "sample": 1,
+          "browserVersion": "141.0.7390.37",
+          "durations": {
+            "startup": 129,
+            "filter-industry": 0.6000000000931323,
+            "detail-industry": 60.799999999813735
+          },
+          "resources": [
+            {
+              "name": "market.css",
+              "kind": "style",
+              "phase": "startup",
+              "startMs": 25.600000000093132,
+              "durationMs": 24.899999999906868,
+              "transferBytes": 1192,
+              "encodedBytes": 892,
+              "decodedBytes": 2085,
+              "cached": false
+            },
+            {
+              "name": "assets/page-d5b51e88.js",
+              "kind": "script",
+              "phase": "startup",
+              "startMs": 25.700000000186265,
+              "durationMs": 29.299999999813735,
+              "transferBytes": 4667,
+              "encodedBytes": 4367,
+              "decodedBytes": 13599,
+              "cached": false,
+              "role": "initial"
+            },
+            {
+              "name": "api/orders",
+              "kind": "data",
+              "phase": "startup",
+              "startMs": 66.39999999990687,
+              "durationMs": 60.8000000002794,
+              "transferBytes": 44790,
+              "encodedBytes": 44490,
+              "decodedBytes": 44490,
+              "cached": false
+            },
+            {
+              "name": "favicon.ico",
+              "kind": "other",
+              "phase": "startup",
+              "startMs": 78.8000000002794,
+              "durationMs": 0.5,
+              "transferBytes": 0,
+              "encodedBytes": 0,
+              "decodedBytes": 0,
+              "cached": false
+            },
+            {
+              "name": "assets/detail-48ab7c15.js",
+              "kind": "script",
+              "phase": "detail-industry",
+              "startMs": 229.3000000002794,
+              "durationMs": 32.799999999813735,
+              "transferBytes": 1811,
+              "encodedBytes": 1511,
+              "decodedBytes": 3995,
+              "cached": false,
+              "role": "shared"
+            },
+            {
+              "name": "api/orders/OP-00239",
+              "kind": "data",
+              "phase": "detail-industry",
+              "startMs": 229.39999999990687,
+              "durationMs": 29.5,
+              "transferBytes": 883,
+              "encodedBytes": 583,
+              "decodedBytes": 583,
+              "cached": false
+            },
+            {
+              "name": "assets/industry-f550f566.js",
+              "kind": "script",
+              "phase": "detail-industry",
+              "startMs": 263.10000000009313,
+              "durationMs": 25.799999999813735,
+              "transferBytes": 1008,
+              "encodedBytes": 708,
+              "decodedBytes": 1410,
+              "cached": false,
+              "role": "sector",
+              "sector": "industry"
+            }
+          ],
+          "grouped": {
+            "startup": {
+              "requests": 4,
+              "scriptDecodedBytes": 13599,
+              "scriptTransferBytes": 4667,
+              "transferBytes": 50649,
+              "dataTransferBytes": 44790,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/page-d5b51e88.js"
+              ]
+            },
+            "filter-industry": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            },
+            "detail-industry": {
+              "requests": 3,
+              "scriptDecodedBytes": 5405,
+              "scriptTransferBytes": 2819,
+              "transferBytes": 3702,
+              "dataTransferBytes": 883,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/detail-48ab7c15.js",
+                "assets/industry-f550f566.js"
+              ]
+            }
+          },
+          "transferPlan": {
+            "startupScriptTransferBytes": 4667,
+            "startupScriptEncodedBytes": 4367,
+            "sharedTransferBytes": 1811,
+            "sectorTransferBytes": {
+              "culture": 0,
+              "industry": 1008
+            },
+            "firstDetailTransferBytes": 2819,
+            "crossIndustryIncrementBytes": 0,
+            "sectorsVisited": [
+              "industry"
+            ]
+          },
+          "longTasks": {
+            "startup": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter-industry": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "detail-industry": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            }
+          },
+          "observed": {
+            "initial": {
+              "count": 218,
+              "ids": [
+                "OP-00240",
+                "OP-00239",
+                "OP-00238",
+                "OP-00237",
+                "OP-00236",
+                "OP-00235",
+                "OP-00234",
+                "OP-00233",
+                "OP-00231",
+                "OP-00230",
+                "OP-00229",
+                "OP-00228",
+                "OP-00227",
+                "OP-00226",
+                "OP-00225",
+                "OP-00224",
+                "OP-00223",
+                "OP-00222",
+                "OP-00220",
+                "OP-00219",
+                "OP-00218",
+                "OP-00217",
+                "OP-00216",
+                "OP-00215",
+                "OP-00214",
+                "OP-00213",
+                "OP-00212",
+                "OP-00211",
+                "OP-00209",
+                "OP-00208"
+              ]
+            },
+            "steps": {
+              "filter-industry": {
+                "count": 55,
+                "ids": [
+                  "OP-00239",
+                  "OP-00235",
+                  "OP-00231",
+                  "OP-00227",
+                  "OP-00223",
+                  "OP-00219",
+                  "OP-00215",
+                  "OP-00211",
+                  "OP-00207",
+                  "OP-00203",
+                  "OP-00195",
+                  "OP-00191",
+                  "OP-00187",
+                  "OP-00183",
+                  "OP-00179",
+                  "OP-00175",
+                  "OP-00171",
+                  "OP-00167",
+                  "OP-00163",
+                  "OP-00159",
+                  "OP-00151",
+                  "OP-00147",
+                  "OP-00143",
+                  "OP-00139",
+                  "OP-00135",
+                  "OP-00131",
+                  "OP-00127",
+                  "OP-00123",
+                  "OP-00119",
+                  "OP-00115"
+                ]
+              },
+              "detail-industry": {
+                "id": "OP-00239",
+                "sector": "industry",
+                "orderSector": "industry",
+                "sectorRows": 2,
+                "selected": null
+              }
+            }
+          },
+          "coverage": [
+            {
+              "phase": "startup",
+              "scripts": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 7459,
+                  "newlyUsed": 7459
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 7459
+                }
+              ]
+            },
+            {
+              "phase": "filter-industry",
+              "scripts": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 8274,
+                  "newlyUsed": 815
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 8274
+                }
+              ]
+            },
+            {
+              "phase": "detail-industry",
+              "scripts": [
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "cumulativeUsed": 2046,
+                  "newlyUsed": 2046
+                },
+                {
+                  "name": "assets/industry-f550f566.js",
+                  "sourceCodeUnits": 1294,
+                  "cumulativeUsed": 1199,
+                  "newlyUsed": 1199
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 9952,
+                  "newlyUsed": 1678
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/detail-48ab7c15.js",
+                  "sourceCodeUnits": 3801,
+                  "used": 2046
+                },
+                {
+                  "name": "assets/industry-f550f566.js",
+                  "sourceCodeUnits": 1294,
+                  "used": 1199
+                },
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 9952
+                }
+              ]
+            }
+          ],
+          "navigation": {
+            "domContentLoaded": 66.39999999990687,
+            "responseEnd": 24,
+            "transferBytes": 1194
+          },
+          "history": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 894,
+              "elapsedMs": 0.1018330000001697
+            },
+            {
+              "path": "/market.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 892,
+              "elapsedMs": 0.09441699999979392
+            },
+            {
+              "path": "/assets/page-d5b51e88.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 4367,
+              "elapsedMs": 0.05216599999994287
+            },
+            {
+              "path": "/api/orders",
+              "method": "GET",
+              "status": 200,
+              "bytes": 44490,
+              "elapsedMs": 0.3008330000002388
+            },
+            {
+              "path": "/assets/detail-48ab7c15.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 1511,
+              "elapsedMs": 0.10875000000032742
+            },
+            {
+              "path": "/api/orders/OP-00239",
+              "method": "GET",
+              "status": 200,
+              "bytes": 583,
+              "elapsedMs": 0.06791600000042308
+            },
+            {
+              "path": "/assets/industry-f550f566.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 708,
+              "elapsedMs": 0.11366700000007768
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "buildId": "b53eaf4bb54ba4316de69e43f79d99870b8d2f1d930b7cd7458e10d5e1364a07",
+          "variant": "split",
+          "scenario": "mobile-filter",
+          "sample": 1,
+          "browserVersion": "141.0.7390.37",
+          "durations": {
+            "startup": 1346.3000000002794,
+            "filter": 2.5
+          },
+          "resources": [
+            {
+              "name": "market.css",
+              "kind": "style",
+              "phase": "startup",
+              "startMs": 99.40000000037253,
+              "durationMs": 102.6999999997206,
+              "transferBytes": 1192,
+              "encodedBytes": 892,
+              "decodedBytes": 2085,
+              "cached": false
+            },
+            {
+              "name": "assets/page-d5b51e88.js",
+              "kind": "script",
+              "phase": "startup",
+              "startMs": 99.5,
+              "durationMs": 128.70000000018626,
+              "transferBytes": 4667,
+              "encodedBytes": 4367,
+              "decodedBytes": 13599,
+              "cached": false,
+              "role": "initial"
+            },
+            {
+              "name": "api/orders",
+              "kind": "data",
+              "phase": "startup",
+              "startMs": 242.60000000009313,
+              "durationMs": 1093.1000000000931,
+              "transferBytes": 223699,
+              "encodedBytes": 223399,
+              "decodedBytes": 223399,
+              "cached": false
+            },
+            {
+              "name": "favicon.ico",
+              "kind": "other",
+              "phase": "startup",
+              "startMs": 272.60000000009313,
+              "durationMs": 0.7000000001862645,
+              "transferBytes": 0,
+              "encodedBytes": 0,
+              "decodedBytes": 0,
+              "cached": false
+            }
+          ],
+          "grouped": {
+            "startup": {
+              "requests": 4,
+              "scriptDecodedBytes": 13599,
+              "scriptTransferBytes": 4667,
+              "transferBytes": 229558,
+              "dataTransferBytes": 223699,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/page-d5b51e88.js"
+              ]
+            },
+            "filter": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            }
+          },
+          "transferPlan": {
+            "startupScriptTransferBytes": 4667,
+            "startupScriptEncodedBytes": 4367,
+            "sharedTransferBytes": 0,
+            "sectorTransferBytes": {
+              "culture": 0,
+              "industry": 0
+            },
+            "firstDetailTransferBytes": 0,
+            "crossIndustryIncrementBytes": 0,
+            "sectorsVisited": []
+          },
+          "longTasks": {
+            "startup": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            }
+          },
+          "observed": {
+            "initial": {
+              "count": 1090,
+              "ids": [
+                "OP-01199",
+                "OP-01198",
+                "OP-01197",
+                "OP-01196",
+                "OP-01195",
+                "OP-01194",
+                "OP-01193",
+                "OP-01192",
+                "OP-01191",
+                "OP-01190",
+                "OP-01188",
+                "OP-01187",
+                "OP-01186",
+                "OP-01185",
+                "OP-01184",
+                "OP-01183",
+                "OP-01182",
+                "OP-01181",
+                "OP-01180",
+                "OP-01179",
+                "OP-01177",
+                "OP-01176",
+                "OP-01175",
+                "OP-01174",
+                "OP-01173",
+                "OP-01172",
+                "OP-01171",
+                "OP-01170",
+                "OP-01169",
+                "OP-01168"
+              ]
+            },
+            "steps": {
+              "filter": {
+                "count": 273,
+                "ids": [
+                  "OP-01199",
+                  "OP-01195",
+                  "OP-01191",
+                  "OP-01187",
+                  "OP-01183",
+                  "OP-01179",
+                  "OP-01175",
+                  "OP-01171",
+                  "OP-01163",
+                  "OP-01159",
+                  "OP-01155",
+                  "OP-01151",
+                  "OP-01147",
+                  "OP-01143",
+                  "OP-01139",
+                  "OP-01135",
+                  "OP-01131",
+                  "OP-01127",
+                  "OP-01119",
+                  "OP-01115",
+                  "OP-01111",
+                  "OP-01107",
+                  "OP-01103",
+                  "OP-01099",
+                  "OP-01095",
+                  "OP-01091",
+                  "OP-01087",
+                  "OP-01083",
+                  "OP-01075",
+                  "OP-01071"
+                ]
+              }
+            }
+          },
+          "coverage": [
+            {
+              "phase": "startup",
+              "scripts": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 7459,
+                  "newlyUsed": 7459
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 7459
+                }
+              ]
+            },
+            {
+              "phase": "filter",
+              "scripts": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 8274,
+                  "newlyUsed": 815
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 8274
+                }
+              ]
+            }
+          ],
+          "navigation": {
+            "domContentLoaded": 243.20000000018626,
+            "responseEnd": 95.70000000018626,
+            "transferBytes": 1194
+          },
+          "history": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 894,
+              "elapsedMs": 0.1183340000006865
+            },
+            {
+              "path": "/market.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 892,
+              "elapsedMs": 0.09679199999936827
+            },
+            {
+              "path": "/assets/page-d5b51e88.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 4367,
+              "elapsedMs": 0.05195800000001327
+            },
+            {
+              "path": "/api/orders",
+              "method": "GET",
+              "status": 200,
+              "bytes": 223399,
+              "elapsedMs": 0.9406669999998485
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "buildId": "b53eaf4bb54ba4316de69e43f79d99870b8d2f1d930b7cd7458e10d5e1364a07",
+          "variant": "split",
+          "scenario": "mobile-filter",
+          "sample": 2,
+          "browserVersion": "141.0.7390.37",
+          "durations": {
+            "startup": 1343.8999999999069,
+            "filter": 2.5
+          },
+          "resources": [
+            {
+              "name": "market.css",
+              "kind": "style",
+              "phase": "startup",
+              "startMs": 97.29999999981374,
+              "durationMs": 102.89999999990687,
+              "transferBytes": 1192,
+              "encodedBytes": 892,
+              "decodedBytes": 2085,
+              "cached": false
+            },
+            {
+              "name": "assets/page-d5b51e88.js",
+              "kind": "script",
+              "phase": "startup",
+              "startMs": 97.39999999990687,
+              "durationMs": 128.79999999981374,
+              "transferBytes": 4667,
+              "encodedBytes": 4367,
+              "decodedBytes": 13599,
+              "cached": false,
+              "role": "initial"
+            },
+            {
+              "name": "api/orders",
+              "kind": "data",
+              "phase": "startup",
+              "startMs": 243.09999999962747,
+              "durationMs": 1089.9000000003725,
+              "transferBytes": 223699,
+              "encodedBytes": 223399,
+              "decodedBytes": 223399,
+              "cached": false
+            },
+            {
+              "name": "favicon.ico",
+              "kind": "other",
+              "phase": "startup",
+              "startMs": 276.89999999990687,
+              "durationMs": 1,
+              "transferBytes": 0,
+              "encodedBytes": 0,
+              "decodedBytes": 0,
+              "cached": false
+            }
+          ],
+          "grouped": {
+            "startup": {
+              "requests": 4,
+              "scriptDecodedBytes": 13599,
+              "scriptTransferBytes": 4667,
+              "transferBytes": 229558,
+              "dataTransferBytes": 223699,
+              "cacheHits": 0,
+              "scripts": [
+                "assets/page-d5b51e88.js"
+              ]
+            },
+            "filter": {
+              "requests": 0,
+              "scriptDecodedBytes": 0,
+              "scriptTransferBytes": 0,
+              "transferBytes": 0,
+              "dataTransferBytes": 0,
+              "cacheHits": 0,
+              "scripts": []
+            }
+          },
+          "transferPlan": {
+            "startupScriptTransferBytes": 4667,
+            "startupScriptEncodedBytes": 4367,
+            "sharedTransferBytes": 0,
+            "sectorTransferBytes": {
+              "culture": 0,
+              "industry": 0
+            },
+            "firstDetailTransferBytes": 0,
+            "crossIndustryIncrementBytes": 0,
+            "sectorsVisited": []
+          },
+          "longTasks": {
+            "startup": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            },
+            "filter": {
+              "count": 0,
+              "blockingMs": 0,
+              "maxMs": 0
+            }
+          },
+          "observed": {
+            "initial": {
+              "count": 1090,
+              "ids": [
+                "OP-01199",
+                "OP-01198",
+                "OP-01197",
+                "OP-01196",
+                "OP-01195",
+                "OP-01194",
+                "OP-01193",
+                "OP-01192",
+                "OP-01191",
+                "OP-01190",
+                "OP-01188",
+                "OP-01187",
+                "OP-01186",
+                "OP-01185",
+                "OP-01184",
+                "OP-01183",
+                "OP-01182",
+                "OP-01181",
+                "OP-01180",
+                "OP-01179",
+                "OP-01177",
+                "OP-01176",
+                "OP-01175",
+                "OP-01174",
+                "OP-01173",
+                "OP-01172",
+                "OP-01171",
+                "OP-01170",
+                "OP-01169",
+                "OP-01168"
+              ]
+            },
+            "steps": {
+              "filter": {
+                "count": 273,
+                "ids": [
+                  "OP-01199",
+                  "OP-01195",
+                  "OP-01191",
+                  "OP-01187",
+                  "OP-01183",
+                  "OP-01179",
+                  "OP-01175",
+                  "OP-01171",
+                  "OP-01163",
+                  "OP-01159",
+                  "OP-01155",
+                  "OP-01151",
+                  "OP-01147",
+                  "OP-01143",
+                  "OP-01139",
+                  "OP-01135",
+                  "OP-01131",
+                  "OP-01127",
+                  "OP-01119",
+                  "OP-01115",
+                  "OP-01111",
+                  "OP-01107",
+                  "OP-01103",
+                  "OP-01099",
+                  "OP-01095",
+                  "OP-01091",
+                  "OP-01087",
+                  "OP-01083",
+                  "OP-01075",
+                  "OP-01071"
+                ]
+              }
+            }
+          },
+          "coverage": [
+            {
+              "phase": "startup",
+              "scripts": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 7459,
+                  "newlyUsed": 7459
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 7459
+                }
+              ]
+            },
+            {
+              "phase": "filter",
+              "scripts": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "cumulativeUsed": 8274,
+                  "newlyUsed": 815
+                }
+              ],
+              "cumulative": [
+                {
+                  "name": "assets/page-d5b51e88.js",
+                  "sourceCodeUnits": 13066,
+                  "used": 8274
+                }
+              ]
+            }
+          ],
+          "navigation": {
+            "domContentLoaded": 243.1999999997206,
+            "responseEnd": 93.39999999990687,
+            "transferBytes": 1194
+          },
+          "history": [
+            {
+              "path": "/",
+              "method": "GET",
+              "status": 200,
+              "bytes": 894,
+              "elapsedMs": 0.10745800000040617
+            },
+            {
+              "path": "/market.css",
+              "method": "GET",
+              "status": 200,
+              "bytes": 892,
+              "elapsedMs": 0.1587920000001759
+            },
+            {
+              "path": "/assets/page-d5b51e88.js",
+              "method": "GET",
+              "status": 200,
+              "bytes": 4367,
+              "elapsedMs": 0.057708000000275206
+            },
+            {
+              "path": "/api/orders",
+              "method": "GET",
+              "status": 200,
+              "bytes": 223399,
+              "elapsedMs": 0.9981250000000728
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "baseline": "151d01bae53d5877c381697e5ba21518ea26759500e3e56ade735c935ec1a513",
+    "candidate": "b53eaf4bb54ba4316de69e43f79d99870b8d2f1d930b7cd7458e10d5e1364a07",
+    "initialGzipDelta": -1597,
+    "totalScriptDelta": -71,
+    "differences": [
+      {
+        "name": "desk-cross-sector",
+        "p90Delta": {
+          "startupMs": -3.599999999627471,
+          "filterMs": 9.313225746154785e-10,
+          "detailMs": 57.3000000002794,
+          "compareMs": 14.600000000093132,
+          "startupTransferBytes": -1596,
+          "firstDetailTransferBytes": 2794,
+          "blockingMs": 0
+        }
+      },
+      {
+        "name": "desk-culture-only",
+        "p90Delta": {
+          "startupMs": 2.099999999627471,
+          "filterMs": -0.09999999962747097,
+          "detailMs": 24.799999999813735,
+          "startupTransferBytes": -1596,
+          "firstDetailTransferBytes": 2794,
+          "blockingMs": 0
+        }
+      },
+      {
+        "name": "desk-industry-only",
+        "p90Delta": {
+          "startupMs": -1.3999999999068677,
+          "filterMs": -0.09999999962747097,
+          "detailMs": 32.89999999990687,
+          "startupTransferBytes": -1596,
+          "firstDetailTransferBytes": 2819,
+          "blockingMs": 0
+        }
+      },
+      {
+        "name": "mobile-filter",
+        "p90Delta": {
+          "startupMs": -5.399999999906868,
+          "filterMs": 0.3000000002793968,
+          "startupTransferBytes": -1596,
+          "firstDetailTransferBytes": 0,
+          "blockingMs": 0
+        }
+      }
+    ]
+  },
+  "passed": true
+}

@@ -101,11 +101,11 @@ export class CoverageRecorder {
   }
 }
 
-export function validateCoverage(coverage, manifest, actions) {
-  if (!Array.isArray(coverage) || coverage.length !== actions.length + 1) {
+export function validateCoverage(coverage, manifest, phaseIds) {
+  if (!Array.isArray(coverage) || coverage.length !== phaseIds.length + 1) {
     throw new Error('missing coverage phase');
   }
-  const expected = ['startup', ...actions];
+  const expected = ['startup', ...phaseIds];
   const totals = new Map();
   for (let index = 0; index < coverage.length; index++) {
     const item = coverage[index];

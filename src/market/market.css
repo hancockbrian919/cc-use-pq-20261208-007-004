@@ -26,4 +26,8 @@ button[aria-pressed=true] { background:#dcefe3; }
 #status[data-kind=error] { color:#ffd5b7; }
 table { width:100%; border-collapse:collapse; }
 td, th { padding:.65rem; border-bottom:1px solid #d9e4dd; text-align:left; }
+.sector-culture { border-left:4px solid #2f7d9e; }
+.sector-industry { border-left:4px solid #8a5a19; }
+.sector-culture th, .sector-industry th { font-weight:600; }
+h3 + table.sector-culture, h3 + table.sector-industry { margin-bottom:1.2rem; background:#f7faf9; }
 @media(max-width:600px) { header { flex-direction:column; align-items:start; } main { width:94%; } form label { flex:1 0 40%; } }

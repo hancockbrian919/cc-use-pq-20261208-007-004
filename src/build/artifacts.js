@@ -45,6 +45,80 @@ export function lazyAssets(manifest) {
     manifest.assets[name].type === 'script' && !initial.has(name));
 }
 
+const sectorModulePrefixes = {
+  culture: 'src/market/sectors/culture.js',
+  industry: 'src/market/sectors/industry.js',
+};
+
+// 按实际产物的模块归属与依赖边划分首屏、跨行业共享与行业专属脚本。
+export function deriveChunkPlan(assets, entry) {
+  const initial = entryClosure({entry, assets});
+  const plan = {
+    initialScripts: [...initial].sort(),
+    sharedScripts: [],
+    sectorScripts: {culture: [], industry: []},
+  };
+  for (const [name, asset] of Object.entries(assets)) {
+    if (asset.type !== 'script' || initial.has(name)) continue;
+    const sources = asset.modules.map(module => module.source);
+    let owner = null;
+    for (const [sector, prefix] of Object.entries(sectorModulePrefixes)) {
+      if (sources.some(source => source === prefix)) {
+        if (owner) throw new Error('chunk claims multiple sector toolchains: ' + name);
+        owner = sector;
+      }
+    }
+    if (owner) {
+      const foreign = sources.filter(source =>
+        !source.startsWith(sectorModulePrefixes[owner]));
+      if (foreign.length) {
+        throw new Error('sector chunk ' + name + ' contains foreign module: ' + foreign.join(','));
+      }
+      const sharedEdge = asset.imports.some(edge =>
+        edge.kind === 'import-statement' && !initial.has(edge.name));
+      if (!sharedEdge) throw new Error('sector chunk ' + name + ' lacks shared detail edge');
+      plan.sectorScripts[owner].push(name);
+    } else {
+      plan.sharedScripts.push(name);
+    }
+  }
+  plan.sharedScripts.sort();
+  plan.sectorScripts.culture.sort();
+  plan.sectorScripts.industry.sort();
+  const classified = new Set([
+    ...plan.initialScripts, ...plan.sharedScripts,
+    ...plan.sectorScripts.culture, ...plan.sectorScripts.industry,
+  ]);
+  const scripts = Object.keys(assets).filter(name => assets[name].type === 'script');
+  if (classified.size !== scripts.length || scripts.some(name => !classified.has(name))) {
+    throw new Error('chunk plan does not cover every emitted script');
+  }
+  // 每个行业专属块必须静态挂接到同一个跨行业共享块，证明公共逻辑可复用。
+  for (const sector of Object.keys(plan.sectorScripts)) {
+    for (const name of plan.sectorScripts[sector]) {
+      const edges = assets[name].imports
+        .filter(edge => edge.kind === 'import-statement')
+        .map(edge => edge.name);
+      const shared = edges.filter(edge => plan.sharedScripts.includes(edge));
+      if (shared.length !== 1) {
+        throw new Error('sector chunk ' + name + ' must bind exactly one shared chunk');
+      }
+    }
+  }
+  return plan;
+}
+
+export function chunkRole(manifest, name) {
+  const plan = manifest.chunkPlan;
+  if (!plan) throw new Error('manifest lacks chunk plan');
+  if (plan.initialScripts.includes(name)) return {role: 'initial'};
+  if (plan.sharedScripts.includes(name)) return {role: 'shared'};
+  for (const sector of ['culture', 'industry']) {
+    if (plan.sectorScripts[sector].includes(name)) return {role: 'sector', sector};
+  }
+  return {role: 'unknown'};
+}
+
 export function validateManifest(value) {
   if (value.schema !== 1 || !['split', 'single'].includes(value.variant) ||
       typeof value.assets !== 'object' || value.assets === null ||
@@ -66,10 +140,24 @@ export function validateManifest(value) {
       }
     }
   }
+  const plan = value.chunkPlan;
+  if (!plan || !Array.isArray(plan.initialScripts) || !Array.isArray(plan.sharedScripts) ||
+      !plan.sectorScripts || !Array.isArray(plan.sectorScripts.culture) ||
+      !Array.isArray(plan.sectorScripts.industry)) {
+    throw new Error('invalid chunk plan');
+  }
+  for (const name of [...plan.initialScripts, ...plan.sharedScripts,
+    ...plan.sectorScripts.culture, ...plan.sectorScripts.industry]) {
+    if (value.assets[name]?.type !== 'script') throw new Error('chunk plan references non-script: ' + name);
+  }
+  if (JSON.stringify(plan) !== JSON.stringify(deriveChunkPlan(value.assets, value.entry))) {
+    throw new Error('chunk plan does not match emitted artifacts');
+  }
   const digest = hash(JSON.stringify({
     variant: value.variant,
     entry: value.entry,
     assets: value.assets,
+    chunkPlan: value.chunkPlan,
   }));
   if (digest !== value.id) {
     throw new Error('manifest identity mismatch');
@@ -152,8 +240,9 @@ export async function buildMarket(root, variant = 'split') {
     await fs.copyFile(path.join(ROOT, 'src/market/market.css'), path.join(stage, 'market.css'));
     assets['index.html'] = await assetInfo(stage, 'index.html', 'document');
     assets['market.css'] = await assetInfo(stage, 'market.css', 'style');
-    const manifest = {schema: 1, variant, entry, assets};
-    manifest.id = hash(JSON.stringify({variant, entry, assets}));
+    const chunkPlan = deriveChunkPlan(assets, entry);
+    const manifest = {schema: 1, variant, entry, assets, chunkPlan};
+    manifest.id = hash(JSON.stringify({variant, entry, assets, chunkPlan}));
     validateManifest(manifest);
     await fs.writeFile(path.join(stage, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
     // The published directory is immutable. Rebuilding the same identity is idempotent.
@@ -174,6 +263,7 @@ export async function buildMarket(root, variant = 'split') {
 
 export function buildSummary(manifest) {
   const initial = entryClosure(manifest);
+  const plan = manifest.chunkPlan;
   const result = {
     id: manifest.id,
     variant: manifest.variant,
@@ -183,7 +273,16 @@ export function buildSummary(manifest) {
     totalScriptBytes: 0,
     initialScripts: [...initial],
     lazyScripts: lazyAssets(manifest),
+    chunkPlan: plan,
+    sharedGzipBytes: 0,
+    sectorGzipBytes: {culture: 0, industry: 0},
   };
+  for (const name of plan.sharedScripts) result.sharedGzipBytes += manifest.assets[name].gzipBytes;
+  for (const sector of ['culture', 'industry']) {
+    for (const name of plan.sectorScripts[sector]) {
+      result.sectorGzipBytes[sector] += manifest.assets[name].gzipBytes;
+    }
+  }
   for (const [name, asset] of Object.entries(manifest.assets)) {
     if (asset.type !== 'script') continue;
     result.totalScriptBytes += asset.bytes;

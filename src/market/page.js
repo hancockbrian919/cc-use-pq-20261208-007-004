@@ -1,6 +1,16 @@
 import {sectorLabels, skillLabels} from './catalog.js';
 import {MarketState} from './state.js';
 
+// 行业专属详情模块仅在当前订单确认所属行业后才动态请求。
+const sectorLoaders = {
+  culture: () => import('./sectors/culture.js'),
+  industry: () => import('./sectors/industry.js'),
+};
+const sectorRenderers = {
+  culture: (module, ...args) => module.renderCultureDetail(...args),
+  industry: (module, ...args) => module.renderIndustryDetail(...args),
+};
+
 const state = new MarketState();
 const grid = document.getElementById('results');
 const summary = document.getElementById('summary');
@@ -13,9 +23,24 @@ const compare = document.getElementById('compare');
 const close = document.getElementById('close');
 const numberFormat = new Intl.NumberFormat('zh-CN');
 let pending = false;
+let activeStep = null;
 
 function mark(name) {
   performance.mark(name);
+}
+
+// 每个操作阶段使用独立标记，资源按其开始标记归入对应步骤。
+function markStep(name) {
+  activeStep = name;
+  window.__marketActiveStep = name;
+  mark(name + '-start');
+}
+
+function finishStep(name) {
+  if (activeStep !== name) throw new Error('interleaved market step: ' + name);
+  mark(name + '-ready');
+  activeStep = null;
+  window.__marketActiveStep = null;
 }
 
 function setStatus(message, kind = 'ready') {
@@ -94,7 +119,7 @@ async function json(path) {
   return response.json();
 }
 
-async function showDetail(id) {
+async function showDetail(id, step) {
   if (pending) return;
   const order = state.openDetail(id);
   setBusy(true);
@@ -102,64 +127,83 @@ async function showDetail(id) {
   panel.replaceChildren(node('p', '正在加载订单详情…'));
   delete panel.dataset.detailId;
   delete panel.dataset.comparisonCount;
-  mark('detail-start');
+  delete panel.dataset.sectorDetail;
+  markStep(step);
   try {
-    const [module, data] = await Promise.all([
+    // 共享详情块与行业专属块按当前订单行业分别请求，互不提前。
+    const [detailModule, data] = await Promise.all([
       import('./detail.js'),
       json('/api/orders/' + encodeURIComponent(id)),
     ]);
+    if (state.detailId !== id) return;
+    detailModule.renderDetail(panel, order, data);
+    const loader = sectorLoaders[order.sector];
+    let sector = null;
+    if (loader) {
+      const sectorModule = await loader();
+      if (state.detailId !== id) return;
+      sectorRenderers[order.sector](sectorModule, panel, order, data);
+      sector = order.sector;
+    }
     if (state.detailId === id) {
-      module.renderDetail(panel, order, data);
-      mark('detail-ready');
+      finishStep(step);
+      window.__marketLastDetail = {id, sector, orderSector: order.sector};
     }
   } catch (error) {
     panel.replaceChildren(node('p', error.message));
     setStatus('详情加载失败', 'error');
-    mark('detail-error');
+    mark(step + '-error');
   } finally {
     setBusy(false);
   }
 }
 
-async function showComparison() {
+async function showComparison(step) {
   if (pending || !state.selected.size) return;
   state.closeDetail();
   setBusy(true);
   panel.hidden = false;
   delete panel.dataset.detailId;
   delete panel.dataset.comparisonCount;
-  mark('compare-start');
+  delete panel.dataset.sectorDetail;
+  markStep(step);
   try {
+    // 比选仅复用跨行业共享块，不触发任何行业专属块。
     const module = await import('./detail.js');
     module.renderComparison(panel, state.view().selectedOrders);
-    mark('compare-ready');
+    finishStep(step);
   } catch (error) {
     setStatus(error.message, 'error');
-    mark('compare-error');
+    mark(step + '-error');
   } finally {
     setBusy(false);
   }
 }
 
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  mark('filter-start');
+function runFilter(step) {
+  markStep(step);
   try {
     const values = Object.fromEntries(new FormData(form));
     values.availableOnly = form.elements.availableOnly.checked;
     draw(state.setQuery(values));
-    mark('filter-ready');
+    finishStep(step);
     setStatus('筛选完成');
   } catch (error) {
     setStatus(error.message, 'error');
   }
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const step = window.__marketNextStep ?? 'filter';
+  runFilter(step);
 });
 
 grid.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
   if (button.dataset.detail) {
-    void showDetail(button.dataset.detail);
+    void showDetail(button.dataset.detail, window.__marketNextStep ?? 'detail');
   } else if (button.dataset.select) {
     try {
       draw(state.toggleSelection(button.dataset.select));
@@ -172,13 +216,14 @@ grid.addEventListener('click', event => {
 
 prev.addEventListener('click', () => draw(state.movePage(-1)));
 next.addEventListener('click', () => draw(state.movePage(1)));
-compare.addEventListener('click', showComparison);
+compare.addEventListener('click', () => void showComparison(window.__marketNextStep ?? 'compare'));
 close.addEventListener('click', () => {
   state.closeDetail();
   panel.hidden = true;
   panel.replaceChildren();
   delete panel.dataset.detailId;
   delete panel.dataset.comparisonCount;
+  delete panel.dataset.sectorDetail;
 });
 
 async function start() {

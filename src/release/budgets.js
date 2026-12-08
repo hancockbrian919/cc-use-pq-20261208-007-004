@@ -8,6 +8,8 @@ export const defaultBudgets = {
   detailMs: 3000,
   compareMs: 1200,
   startupTransferBytes: 700000,
+  firstDetailTransferBytes: 40000,
+  crossIndustryIncrementBytes: 25000,
   blockingMs: 700,
 };
 
@@ -19,6 +21,8 @@ const units = {
   detailMs: 'ms',
   compareMs: 'ms',
   startupTransferBytes: 'bytes',
+  firstDetailTransferBytes: 'bytes',
+  crossIndustryIncrementBytes: 'bytes',
   blockingMs: 'ms',
 };
 
@@ -38,7 +42,7 @@ export function percentile(values, fraction) {
     throw new Error('invalid percentile input');
   }
   const sorted = [...values].sort((a, b) => a - b);
-  return sorted[Math.ceil(sorted.length * fraction) - 1];
+  return sorted[Math.ceil(values.length * fraction) - 1];
 }
 
 function summarize(values) {
@@ -63,6 +67,17 @@ function check(key, actual, budgets) {
   };
 }
 
+function stepIds(scenario, type) {
+  return scenario.steps.filter(step => step.type === type).map(step => step.id);
+}
+
+// 同类步骤取每个样本的耗时合计，再跨样本取分位，保证多行业工况仍有统一预算。
+function typeDurations(measurements, scenario, type) {
+  const ids = stepIds(scenario, type);
+  return measurements.map(measurement =>
+    ids.reduce((sum, id) => sum + measurement.durations[id], 0));
+}
+
 export function aggregateScenario(scenario, measurements, buildId, budgets) {
   const seen = new Set();
   let version;
@@ -76,25 +91,46 @@ export function aggregateScenario(scenario, measurements, buildId, budgets) {
     if (version && version !== measurement.browserVersion) throw new Error('mixed browser versions');
     version = measurement.browserVersion;
     const actions = Object.keys(measurement.durations);
-    if (JSON.stringify(actions) !== JSON.stringify(['startup', ...scenario.actions])) {
+    if (JSON.stringify(actions) !== JSON.stringify(['startup', ...scenario.steps.map(step => step.id)])) {
       throw new Error('sample actions mismatch');
     }
   }
   if (seen.size !== scenario.samples) throw new Error('incomplete sample population');
-  const metrics = {};
-  for (const phase of ['startup', ...scenario.actions]) {
-    metrics[phase + 'Ms'] = summarize(measurements.map(item => item.durations[phase]));
-  }
+  const metrics = {
+    startupMs: summarize(measurements.map(item => item.durations.startup)),
+    filterMs: summarize(typeDurations(measurements, scenario, 'filter')),
+  };
+  const detailIds = stepIds(scenario, 'detail');
+  if (detailIds.length) metrics.detailMs = summarize(typeDurations(measurements, scenario, 'detail'));
+  const compareIds = stepIds(scenario, 'compare');
+  if (compareIds.length) metrics.compareMs = summarize(typeDurations(measurements, scenario, 'compare'));
   metrics.startupTransferBytes = summarize(measurements.map(item =>
     item.navigation.transferBytes + item.grouped.startup.transferBytes));
+  const transfer = measurements.map(item => item.transferPlan);
+  metrics.firstDetailTransferBytes = summarize(transfer.map(item => item.firstDetailTransferBytes));
+  const crossIndustry = transfer.filter(item => item.crossIndustryIncrementBytes > 0)
+    .map(item => item.crossIndustryIncrementBytes);
+  if (crossIndustry.length) {
+    metrics.crossIndustryIncrementBytes = summarize(crossIndustry);
+  }
   metrics.blockingMs = summarize(measurements.map(item => Object.values(item.longTasks)
     .reduce((sum, phase) => sum + phase.blockingMs, 0)));
   const checks = Object.entries(metrics).map(([key, summary]) => check(key, summary.p90, budgets));
+  const transferEvidence = measurements.map(item => ({
+    sample: item.sample,
+    sectorsVisited: item.transferPlan.sectorsVisited,
+    startupScriptTransferBytes: item.transferPlan.startupScriptTransferBytes,
+    firstDetailTransferBytes: item.transferPlan.firstDetailTransferBytes,
+    crossIndustryIncrementBytes: item.transferPlan.crossIndustryIncrementBytes,
+    sectorTransferBytes: item.transferPlan.sectorTransferBytes,
+    sharedTransferBytes: item.transferPlan.sharedTransferBytes,
+  }));
   return {
     scenario,
     browserVersion: version,
     metrics,
     checks,
+    transferEvidence,
     passed: checks.every(result => result.passed),
   };
 }

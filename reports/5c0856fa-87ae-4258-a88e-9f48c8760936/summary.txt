@@ -1,0 +1,132 @@
+Opportunity pool browser performance audit
+
+single 151d01bae53d5877c381697e5ba21518ea26759500e3e56ade735c935ec1a513
+PASS
+  PASS initialGzipBytes 5964.00 / 16000 bytes
+  PASS totalScriptBytes 20368.00 / 60000 bytes
+  Chunk plan (derived from emitted artifacts)
+    initial: assets/page-8cad6c85.js
+    shared across sectors: 
+    culture only: 
+    industry only: 
+    shared gzip 0 B · culture gzip 0 B · industry gzip 0 B
+Scenario desk-cross-sector (Chromium 141.0.7390.37)
+  PASS startupMs 137.60 / 5500 ms
+  PASS filterMs 1.20 / 700 ms
+  PASS detailMs 55.00 / 3000 ms
+  PASS compareMs 0.40 / 1200 ms
+  PASS startupTransferBytes 53439.00 / 700000 bytes
+  PASS firstDetailTransferBytes 0.00 / 40000 bytes
+  PASS blockingMs 0.00 / 700 ms
+  Transfer attribution per sample (network bytes from actual artifacts)
+    sample 1 [culture+industry] startup 6264 B, first industry detail 0 B, cross-industry increment 0 B, shared 0 B, culture 0 B, industry 0 B
+    sample 2 [culture+industry] startup 6264 B, first industry detail 0 B, cross-industry increment 0 B, shared 0 B, culture 0 B, industry 0 B
+Scenario desk-culture-only (Chromium 141.0.7390.37)
+  PASS startupMs 131.20 / 5500 ms
+  PASS filterMs 0.60 / 700 ms
+  PASS detailMs 27.70 / 3000 ms
+  PASS startupTransferBytes 53439.00 / 700000 bytes
+  PASS firstDetailTransferBytes 0.00 / 40000 bytes
+  PASS blockingMs 0.00 / 700 ms
+  Transfer attribution per sample (network bytes from actual artifacts)
+    sample 1 [culture] startup 6264 B, first industry detail 0 B, cross-industry increment 0 B, shared 0 B, culture 0 B, industry 0 B
+Scenario desk-industry-only (Chromium 141.0.7390.37)
+  PASS startupMs 130.40 / 5500 ms
+  PASS filterMs 0.70 / 700 ms
+  PASS detailMs 27.90 / 3000 ms
+  PASS startupTransferBytes 53439.00 / 700000 bytes
+  PASS firstDetailTransferBytes 0.00 / 40000 bytes
+  PASS blockingMs 0.00 / 700 ms
+  Transfer attribution per sample (network bytes from actual artifacts)
+    sample 1 [industry] startup 6264 B, first industry detail 0 B, cross-industry increment 0 B, shared 0 B, culture 0 B, industry 0 B
+Scenario mobile-filter (Chromium 141.0.7390.37)
+  PASS startupMs 1351.70 / 5500 ms
+  PASS filterMs 2.20 / 700 ms
+  PASS startupTransferBytes 232348.00 / 700000 bytes
+  PASS firstDetailTransferBytes 0.00 / 40000 bytes
+  PASS blockingMs 0.00 / 700 ms
+  Transfer attribution per sample (network bytes from actual artifacts)
+    sample 1 [none] startup 6264 B, first industry detail 0 B, cross-industry increment 0 B, shared 0 B, culture 0 B, industry 0 B
+    sample 2 [none] startup 6264 B, first industry detail 0 B, cross-industry increment 0 B, shared 0 B, culture 0 B, industry 0 B
+
+split b53eaf4bb54ba4316de69e43f79d99870b8d2f1d930b7cd7458e10d5e1364a07
+PASS
+  PASS initialGzipBytes 4367.00 / 16000 bytes
+  PASS totalScriptBytes 20297.00 / 60000 bytes
+  Chunk plan (derived from emitted artifacts)
+    initial: assets/page-d5b51e88.js
+    shared across sectors: assets/detail-48ab7c15.js
+    culture only: assets/culture-6b689b3a.js
+    industry only: assets/industry-f550f566.js
+    shared gzip 1511 B · culture gzip 683 B · industry gzip 708 B
+Scenario desk-cross-sector (Chromium 141.0.7390.37)
+  PASS startupMs 134.00 / 5500 ms
+  PASS filterMs 1.20 / 700 ms
+  PASS detailMs 112.30 / 3000 ms
+  PASS compareMs 15.00 / 1200 ms
+  PASS startupTransferBytes 51843.00 / 700000 bytes
+  PASS firstDetailTransferBytes 2794.00 / 40000 bytes
+  PASS crossIndustryIncrementBytes 1008.00 / 25000 bytes
+  PASS blockingMs 0.00 / 700 ms
+  Transfer attribution per sample (network bytes from actual artifacts)
+    sample 1 [culture+industry] startup 4667 B, first industry detail 2794 B, cross-industry increment 1008 B, shared 1811 B, culture 983 B, industry 1008 B
+    sample 2 [culture+industry] startup 4667 B, first industry detail 2794 B, cross-industry increment 1008 B, shared 1811 B, culture 983 B, industry 1008 B
+Scenario desk-culture-only (Chromium 141.0.7390.37)
+  PASS startupMs 133.30 / 5500 ms
+  PASS filterMs 0.50 / 700 ms
+  PASS detailMs 52.50 / 3000 ms
+  PASS startupTransferBytes 51843.00 / 700000 bytes
+  PASS firstDetailTransferBytes 2794.00 / 40000 bytes
+  PASS blockingMs 0.00 / 700 ms
+  Transfer attribution per sample (network bytes from actual artifacts)
+    sample 1 [culture] startup 4667 B, first industry detail 2794 B, cross-industry increment 0 B, shared 1811 B, culture 983 B, industry 0 B
+Scenario desk-industry-only (Chromium 141.0.7390.37)
+  PASS startupMs 129.00 / 5500 ms
+  PASS filterMs 0.60 / 700 ms
+  PASS detailMs 60.80 / 3000 ms
+  PASS startupTransferBytes 51843.00 / 700000 bytes
+  PASS firstDetailTransferBytes 2819.00 / 40000 bytes
+  PASS blockingMs 0.00 / 700 ms
+  Transfer attribution per sample (network bytes from actual artifacts)
+    sample 1 [industry] startup 4667 B, first industry detail 2819 B, cross-industry increment 0 B, shared 1811 B, culture 0 B, industry 1008 B
+Scenario mobile-filter (Chromium 141.0.7390.37)
+  PASS startupMs 1346.30 / 5500 ms
+  PASS filterMs 2.50 / 700 ms
+  PASS startupTransferBytes 230752.00 / 700000 bytes
+  PASS firstDetailTransferBytes 0.00 / 40000 bytes
+  PASS blockingMs 0.00 / 700 ms
+  Transfer attribution per sample (network bytes from actual artifacts)
+    sample 1 [none] startup 4667 B, first industry detail 0 B, cross-industry increment 0 B, shared 0 B, culture 0 B, industry 0 B
+    sample 2 [none] startup 4667 B, first industry detail 0 B, cross-industry increment 0 B, shared 0 B, culture 0 B, industry 0 B
+
+Candidate minus baseline
+Initial gzip bytes: -1597
+Total script bytes: -71
+desk-cross-sector
+  startupMs -3.60
+  filterMs 0.00
+  detailMs 57.30
+  compareMs 14.60
+  startupTransferBytes -1596.00
+  firstDetailTransferBytes 2794.00
+  blockingMs 0.00
+desk-culture-only
+  startupMs 2.10
+  filterMs -0.10
+  detailMs 24.80
+  startupTransferBytes -1596.00
+  firstDetailTransferBytes 2794.00
+  blockingMs 0.00
+desk-industry-only
+  startupMs -1.40
+  filterMs -0.10
+  detailMs 32.90
+  startupTransferBytes -1596.00
+  firstDetailTransferBytes 2819.00
+  blockingMs 0.00
+mobile-filter
+  startupMs -5.40
+  filterMs 0.30
+  startupTransferBytes -1596.00
+  firstDetailTransferBytes 0.00
+  blockingMs 0.00

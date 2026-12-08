@@ -1,5 +1,6 @@
 import {skillLabels} from './catalog.js';
 
+// 跨行业共享的详情能力：结算、交付清单、技能显示与订单比选。
 export function describeDetail(order, detail) {
   if (detail.id !== order.id || !Array.isArray(detail.deliverables)
       || !Array.isArray(detail.milestones)) {
@@ -52,7 +53,7 @@ export function compareOrders(orders) {
   };
 }
 
-function append(parent, tag, text, className) {
+export function append(parent, tag, text, className) {
   const child = document.createElement(tag);
   child.textContent = text;
   if (className) child.className = className;
@@ -71,7 +72,7 @@ export function renderDetail(panel, order, data) {
     append(list, 'li', row.label + '，审阅 ' + row.reviewDays + ' 天');
   }
   append(panel, 'h3', '阶段计划');
-  const table = append(panel, 'table', '');
+  const table = append(panel, 'table', '', 'shared-milestones');
   for (const row of detail.milestones) {
     const tr = append(table, 'tr', '');
     append(tr, 'th', row.name);
@@ -79,6 +80,7 @@ export function renderDetail(panel, order, data) {
     append(tr, 'td', '¥' + row.payment);
   }
   panel.dataset.detailId = order.id;
+  return detail;
 }
 
 export function renderComparison(panel, orders) {

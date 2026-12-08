@@ -1,15 +1,25 @@
 {
   "scenarios": [
     {
-      "name": "mobile-detail",
+      "name": "mobile-cross-sector",
       "orderCount": 450,
       "sector": "culture",
-      "actions": ["filter", "detail", "compare"],
+      "actions": [
+        {"type": "filter", "id": "filter-culture", "sector": "culture"},
+        {"type": "detail", "id": "detail-culture", "sector": "culture", "select": true},
+        {"type": "filter", "id": "filter-industry", "sector": "industry"},
+        {"type": "detail", "id": "detail-industry", "sector": "industry", "select": true},
+        {"type": "compare", "id": "compare"}
+      ],
       "latencyMs": 45,
       "bandwidthKbps": 5000,
       "cpuRate": 2,
       "viewport": {"width": 390, "height": 844},
       "samples": 2
     }
-  ]
+  ],
+  "budgets": {
+    "firstDetailTransferBytes": 60000,
+    "crossIndustryIncrementBytes": 40000
+  }
 }

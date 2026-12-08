@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {generateOrders, normalizeQuery, selectOrders, summarizeOrders,
-  validateOrderIndex, orderDetail} from '../src/market/catalog.js';
+  validateOrderIndex, orderDetail, mediaSchedule, acceptancePlan} from '../src/market/catalog.js';
 import {MarketState} from '../src/market/state.js';
 import {describeDetail, compareOrders} from '../src/market/detail.js';
 
@@ -162,4 +162,67 @@ test('comparison retains ties, calculates daily rate and intersection', () => {
   assert.ok(comparison.rows.every(row => row.fastest && row.highest));
   assert.ok(comparison.rows.every(row => row.daily === Math.round(a.amount / a.duration)));
   assert.deepEqual(compareOrders([]), {rows: [], sharedSkills: [], total: 0});
+});
+
+test('culture orders expose deterministic bounded video and animation schedule', () => {
+  const orders = generateOrders(80);
+  const culture = orders.filter(order => order.sector === 'culture');
+  assert.ok(culture.length >= 2);
+  for (const order of culture) {
+    const schedule = mediaSchedule(order);
+    assert.ok(schedule.length >= 2);
+    assert.ok(schedule.some(row => row.deliverable === 'review'));
+    let previous = 0;
+    for (const row of schedule) {
+      assert.ok(row.startDay >= 1 && row.endDay <= order.duration);
+      assert.ok(row.endDay >= row.startDay && row.startDay > previous);
+      previous = row.endDay;
+    }
+    const detail = orderDetail(order);
+    assert.deepEqual(detail.mediaSchedule, schedule);
+    assert.equal(detail.acceptancePlan, undefined);
+    assert.equal(describeDetail(order, detail).milestones.length, 3);
+  }
+});
+
+test('industry orders expose deterministic bounded web and data acceptance plan', () => {
+  const orders = generateOrders(80);
+  const industry = orders.filter(order => order.sector === 'industry');
+  assert.ok(industry.length >= 2);
+  for (const order of industry) {
+    const plan = acceptancePlan(order);
+    assert.ok(plan.length >= 2);
+    assert.ok(plan.some(row => row.deliverable === 'review'));
+    let previous = 0;
+    for (const row of plan) {
+      assert.ok(row.startDay >= 1 && row.endDay <= order.duration);
+      assert.ok(row.endDay >= row.startDay && row.startDay > previous);
+      assert.ok(Number.isInteger(row.reviewDays) && row.reviewDays >= 1);
+      previous = row.endDay;
+    }
+    const detail = orderDetail(order);
+    assert.deepEqual(detail.acceptancePlan, plan);
+    assert.equal(detail.mediaSchedule, undefined);
+  }
+});
+
+test('non-toolchain sectors keep only shared detail payload without sector fields', () => {
+  const orders = generateOrders(40);
+  for (const sector of ['commerce', 'public']) {
+    const order = orders.find(item => item.sector === sector);
+    const detail = orderDetail(order);
+    assert.equal(detail.mediaSchedule, undefined);
+    assert.equal(detail.acceptancePlan, undefined);
+    assert.ok(detail.milestones.length === 3);
+  }
+});
+
+test('schedule and plan helpers are pure across repeated calls', () => {
+  const order = generateOrders(40)[0];
+  assert.deepEqual(mediaSchedule(order), mediaSchedule(order));
+  const other = generateOrders(40)[2];
+  assert.deepEqual(acceptancePlan(other), acceptancePlan(other));
+  const first = mediaSchedule(order);
+  first[0].startDay = 999;
+  assert.notEqual(mediaSchedule(order)[0].startDay, 999);
 });

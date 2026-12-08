@@ -6,7 +6,7 @@ import path from 'node:path';
 import http from 'node:http';
 import {gunzipSync} from 'node:zlib';
 import {buildMarket, readBuild, buildSummary, validateManifest, entryClosure,
-  lazyAssets, hash} from '../src/build/artifacts.js';
+  lazyAssets, hash, deriveChunkPlan, chunkRole} from '../src/build/artifacts.js';
 import {serveBuild} from '../src/lab/server.js';
 import {validateScenario, validateScenarios} from '../src/lab/scenarios.js';
 
@@ -16,7 +16,11 @@ let single;
 const scenario = validateScenario({
   name: 'server-check',
   orderCount: 64,
-  actions: ['filter', 'detail'],
+  sector: 'culture',
+  actions: [
+    {type: 'filter', id: 'filter-culture', sector: 'culture'},
+    {type: 'detail', id: 'detail-culture', sector: 'culture'},
+  ],
   detailDelayMs: 30,
 });
 
@@ -73,6 +77,60 @@ test('real split manifest accurately accounts for static and dynamic emitted res
     assert.equal(bytes.length, split.assets[name].bytes);
     assert.equal(hash(bytes), split.assets[name].sha256);
   }
+});
+
+test('chunk plan derives actual ownership of shared and industry-specific scripts', () => {
+  const plan = deriveChunkPlan(split.assets, split.entry);
+  assert.deepEqual(plan, split.chunkPlan);
+  assert.deepEqual(plan.initialScripts, [split.entry]);
+  assert.equal(plan.sharedScripts.length, 1);
+  assert.equal(plan.sectorScripts.culture.length, 1);
+  assert.equal(plan.sectorScripts.industry.length, 1);
+  const shared = plan.sharedScripts[0];
+  const cultureChunk = plan.sectorScripts.culture[0];
+  const industryChunk = plan.sectorScripts.industry[0];
+  assert.deepEqual(split.assets[shared].modules.map(item => item.source), ['src/market/detail.js']);
+  assert.deepEqual(split.assets[cultureChunk].modules.map(item => item.source),
+    ['src/market/sectors/culture.js']);
+  assert.deepEqual(split.assets[industryChunk].modules.map(item => item.source),
+    ['src/market/sectors/industry.js']);
+  // 行业专属块必须静态复用共享块，而不是把公共逻辑复制进各自的块。
+  for (const chunk of [cultureChunk, industryChunk]) {
+    assert.ok(split.assets[chunk].imports.some(edge =>
+      edge.kind === 'import-statement' && edge.name === shared));
+  }
+  assert.deepEqual(chunkRole(split, shared), {role: 'shared'});
+  assert.deepEqual(chunkRole(split, cultureChunk), {role: 'sector', sector: 'culture'});
+  assert.deepEqual(chunkRole(split, industryChunk), {role: 'sector', sector: 'industry'});
+  assert.deepEqual(chunkRole(split, split.entry), {role: 'initial'});
+  assert.deepEqual(single.chunkPlan.sharedScripts, []);
+  assert.deepEqual(single.chunkPlan.sectorScripts.culture, []);
+  assert.deepEqual(single.chunkPlan.sectorScripts.industry, []);
+  const summary = buildSummary(split);
+  assert.equal(summary.sharedGzipBytes, split.assets[shared].gzipBytes);
+  assert.equal(summary.sectorGzipBytes.culture, split.assets[cultureChunk].gzipBytes);
+  assert.equal(summary.sectorGzipBytes.industry, split.assets[industryChunk].gzipBytes);
+});
+
+test('chunk plan tampering is detected and foreign modules cannot hide in sector chunks', () => {
+  const stolen = structuredClone(split);
+  const cultureChunk = stolen.chunkPlan.sectorScripts.culture[0];
+  stolen.chunkPlan.sectorScripts.industry.push(cultureChunk);
+  stolen.id = hash(JSON.stringify({
+    variant: stolen.variant, entry: stolen.entry,
+    assets: stolen.assets, chunkPlan: stolen.chunkPlan,
+  }));
+  assert.throws(() => validateManifest(stolen), /chunk plan/);
+  const rederived = deriveChunkPlan(split.assets, split.entry);
+  assert.throws(() => deriveChunkPlan({
+    ...split.assets,
+    [cultureChunk]: {
+      ...split.assets[cultureChunk],
+      modules: [...split.assets[cultureChunk].modules,
+        {source: 'src/market/detail.js', bytes: 1}],
+    },
+  }, split.entry), /foreign module/);
+  void rederived;
 });
 
 test('build directory reuse is idempotent but rejects another release', async () => {
@@ -155,17 +213,52 @@ test('unknown routes and invalid method return explicit errors and record status
 });
 
 test('scenario normalization disallows ambiguous action sets and out-of-range workloads', () => {
-  const value = {name: 'cold', orderCount: 24, actions: ['filter']};
+  const value = {name: 'cold', orderCount: 24, actions: [{type: 'filter', sector: 'culture'}]};
   const valid = validateScenario(value);
   assert.equal(valid.samples, 1);
   assert.deepEqual(valid.viewport, {width: 1024, height: 768});
   assert.equal(valid.cpuRate, 1);
   assert.equal(valid.latencyMs, 0);
   assert.deepEqual(valid.actions, ['filter']);
-  assert.throws(() => validateScenario({...value, actions: ['detail']}), /filter phase/);
-  assert.throws(() => validateScenario({...value, actions: ['filter', 'filter']}), /actions/);
-  assert.throws(() => validateScenario({...value, sector: 'unknown'}), /sector/);
-  assert.throws(() => validateScenario({...value, name: 'CAPS'}), /name/);
+  assert.deepEqual(valid.steps, [{id: 'filter', type: 'filter', sector: 'culture'}]);
+  // 旧的字符串简写在给定行业时仍然可用。
+  const legacy = validateScenario({
+    name: 'legacy', orderCount: 24, sector: 'culture',
+    actions: ['filter', 'detail', 'compare'],
+  });
+  assert.deepEqual(legacy.steps.map(step => step.id), ['filter', 'detail', 'compare']);
+  assert.equal(legacy.steps[1].sector, 'culture');
+  const crossSector = validateScenario({
+    name: 'cross', orderCount: 48, actions: [
+      {type: 'filter', id: 'f-culture', sector: 'culture'},
+      {type: 'detail', id: 'd-culture', sector: 'culture'},
+      {type: 'filter', id: 'f-industry', sector: 'industry'},
+      {type: 'detail', id: 'd-industry', sector: 'industry'},
+      {type: 'compare', id: 'compare'},
+    ],
+  });
+  assert.deepEqual(crossSector.actions, ['filter', 'detail', 'filter', 'detail', 'compare']);
+  assert.throws(() => validateScenario({...value, actions: [{type: 'detail', sector: 'culture'}]}),
+    /filter phase/);
+  assert.throws(() => validateScenario({
+    name: 'bad1', orderCount: 24,
+    actions: [{type: 'filter'}, {type: 'detail', sector: 'culture'}],
+  }), /matching preceding filter/);
+  assert.throws(() => validateScenario({
+    name: 'bad2', orderCount: 24, actions: [
+      {type: 'filter', id: 'a', sector: 'culture'},
+      {type: 'filter', id: 'a', sector: 'industry'},
+    ],
+  }), /duplicate step/);
+  assert.throws(() => validateScenario({
+    name: 'bad3', orderCount: 24, actions: [
+      {type: 'filter', sector: 'culture'},
+      {type: 'compare', id: 'compare'},
+      {type: 'detail', sector: 'culture'},
+    ],
+  }), /final step/);
+  assert.throws(() => validateScenario({...value, sector: 'unknown'}), /unknown sector/);
+  assert.throws(() => validateScenario({...value, name: 'CAPS'}), /scenario name/);
   assert.throws(() => validateScenario({...value, orderCount: 1}), /orderCount/);
   assert.throws(() => validateScenario({...value, cpuRate: 9}), /cpuRate/);
   assert.throws(() => validateScenario({...value, samples: 0}), /samples/);

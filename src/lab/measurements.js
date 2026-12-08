@@ -1,4 +1,10 @@
-const phases = ['startup', 'filter', 'detail', 'compare'];
+import {chunkRole} from '../build/artifacts.js';
+import {transferPlan, validateChunkBoundaries} from './boundaries.js';
+
+function nonnegative(value, label) {
+  if (!Number.isFinite(value) || value < 0) throw new Error('invalid metric ' + label);
+  return value;
+}
 
 export function phaseOf(startTime, boundaries) {
   let phase = 'startup';
@@ -7,11 +13,6 @@ export function phaseOf(startTime, boundaries) {
     phase = item.phase;
   }
   return phase;
-}
-
-function nonnegative(value, label) {
-  if (!Number.isFinite(value) || value < 0) throw new Error('invalid metric ' + label);
-  return value;
 }
 
 export function classifyResources(raw, origin, manifest, boundaries) {
@@ -33,6 +34,11 @@ export function classifyResources(raw, origin, manifest, boundaries) {
       decodedBytes: nonnegative(entry.decodedBodySize, 'decodedBodySize'),
       cached: entry.transferSize === 0 && entry.encodedBodySize > 0,
     };
+    if (kind === 'script') {
+      const role = chunkRole(manifest, name);
+      record.role = role.role;
+      if (role.sector) record.sector = role.sector;
+    }
     if (asset && record.decodedBytes !== asset.bytes) {
       throw new Error('browser asset length mismatch: ' + name);
     }
@@ -41,7 +47,7 @@ export function classifyResources(raw, origin, manifest, boundaries) {
   return records.sort((a, b) => a.startMs - b.startMs);
 }
 
-export function summarizeResources(resources) {
+export function summarizeResources(resources, phases) {
   const result = Object.fromEntries(phases.map(phase => [phase, {
     requests: 0,
     scriptDecodedBytes: 0,
@@ -68,7 +74,7 @@ export function summarizeResources(resources) {
   return result;
 }
 
-export function marksToDurations(entries, actions) {
+export function marksToDurations(entries, steps) {
   const get = name => {
     const entry = entries.find(item => item.name === name);
     if (!entry) throw new Error('missing browser mark ' + name);
@@ -78,20 +84,20 @@ export function marksToDurations(entries, actions) {
   const durations = {startup: ready};
   const boundaries = [];
   let previous = ready;
-  for (const action of actions) {
-    const start = get(action + '-start');
-    const finish = get(action + '-ready');
+  for (const step of steps) {
+    const start = get(step.id + '-start');
+    const finish = get(step.id + '-ready');
     if (finish < start || start < previous) {
-      throw new Error('nonsequential browser action ' + action);
+      throw new Error('nonsequential browser step ' + step.id);
     }
-    durations[action] = finish - start;
-    boundaries.push({phase: action, at: start});
+    durations[step.id] = finish - start;
+    boundaries.push({phase: step.id, at: start, type: step.type});
     previous = finish;
   }
   return {durations, boundaries};
 }
 
-export function summarizeLongTasks(entries, boundaries) {
+export function summarizeLongTasks(entries, boundaries, phases) {
   const result = Object.fromEntries(phases.map(phase => [phase, {count: 0, blockingMs: 0, maxMs: 0}]));
   for (const entry of entries) {
     const phase = phaseOf(entry.startTime, boundaries);
@@ -104,38 +110,15 @@ export function summarizeLongTasks(entries, boundaries) {
   return result;
 }
 
-export function validateObservedScripts(manifest, summary, actions) {
-  const startup = new Set(summary.startup.scripts);
-  if (!startup.has(manifest.entry)) throw new Error('entry script absent from browser trace');
-  const visited = new Set();
-  const queue = [manifest.entry];
-  while (queue.length) {
-    const name = queue.shift();
-    if (visited.has(name)) continue;
-    visited.add(name);
-    if (!startup.has(name)) throw new Error('initial dependency absent: ' + name);
-    const asset = manifest.assets[name];
-    for (const edge of asset.imports) {
-      if (edge.kind !== 'dynamic-import') queue.push(edge.name);
-    }
-  }
-  const lazy = Object.keys(manifest.assets).filter(name =>
-    manifest.assets[name].type === 'script' && !visited.has(name));
-  if (lazy.some(name => startup.has(name))) throw new Error('unexpected lazy script at startup');
-  if (manifest.variant === 'split' && lazy.length > 0 &&
-      actions.some(action => action === 'detail' || action === 'compare')) {
-    const later = [...summary.detail.scripts, ...summary.compare.scripts];
-    if (!lazy.some(name => later.includes(name))) {
-      throw new Error('no deferred chunk observed during detail or comparison');
-    }
-  }
-}
-
 export function buildMeasurement({raw, manifest, origin, scenario, sample, browserVersion, history, observed, coverage}) {
-  const {durations, boundaries} = marksToDurations(raw.marks, scenario.actions);
+  const phases = ['startup', ...scenario.steps.map(step => step.id)];
+  const {durations, boundaries} = marksToDurations(raw.marks, scenario.steps);
   const resources = classifyResources(raw.resources, origin, manifest, boundaries);
-  const grouped = summarizeResources(resources);
-  validateObservedScripts(manifest, grouped, scenario.actions);
+  const grouped = summarizeResources(resources, phases);
+  validateChunkBoundaries({
+    manifest, resources, history, scenario,
+  });
+  const plan = transferPlan(manifest, resources, scenario);
   return {
     schema: 1,
     buildId: manifest.id,
@@ -146,7 +129,8 @@ export function buildMeasurement({raw, manifest, origin, scenario, sample, brows
     durations,
     resources,
     grouped,
-    longTasks: summarizeLongTasks(raw.longTasks, boundaries),
+    transferPlan: plan,
+    longTasks: summarizeLongTasks(raw.longTasks, boundaries, phases),
     observed,
     coverage,
     navigation: {
